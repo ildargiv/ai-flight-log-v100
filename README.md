@@ -138,7 +138,9 @@ drafter entry).
 - **№019 — 16 GB card, same host.** IQ3_S 78 GB at 262144 still serves, but the expert cache shrinks
   3.4× (4447 slots / 8.48 GiB) and hit rate falls to 62–79% (96–99% on 32 GB); prefill 624/670 at 4k
   and 1274 at 17k, decode 53.0/66.2/64.4. Under traffic, not the anchor; the five sm_70 switches were
-  again absent from the live environ.
+  again absent from the live environ. (Sibling 16 GB repo `ai-flight-log-v100-16gb`, own host,
+  reports **4,497** slots / 8.58 GiB on Strata 0.1.60 — same model+engine, different machine; not
+  a controlled cross-repo A/B.)
 - **№020 — Lapilli/Basalt v0.4 → v0.6 on Flash-Next UD-Q4_K_XL.** No regression and no proven win:
   prefill 1437.5/1465.5/1456.5/1330 vs 1436.5/1470/1458/1332, decode 68.4/146.8/72.2 vs
   67.1/145.4/72.5; all deltas ≤1.9% (`-r 1`, needs n≥4). Smoke `PONG v06`, load 192.6 s.
