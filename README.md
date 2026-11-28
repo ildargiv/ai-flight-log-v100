@@ -11,7 +11,7 @@ Find by card, model or memory:
 |---|---|---|---|---|
 | V100 SXM2 32 GB (`10de:1db5`) | 32 GB | 96 GB | Qwen3.8-Flash-Next IQ3_XXS 71 GB, 262k | prefill 1280/1584, decode 72.8/71.9 |
 | V100 PCIe 32 GB | 32 GB | 64 GB | Qwen3.8-Flash-Next IQ3_S 78 GB, 131k | prefill 1220/1538, decode 69.5/66.2 |
-| V100 SXM2 16 GB (`10de:1db1`) | 16 GB | 90 GB | Qwen3.8-Flash-Next IQ3_S 78 GB, 262k | prefill 624/1274, decode 53–66; expert cache 4447 slots, hit 62–79% |
+| V100 SXM2 16 GB (`10de:1db1`) | 16 GB | 96 GB (90.3 GiB meminfo) | Qwen3.8-Flash-Next IQ3_S 78 GB, 262k | prefill 624/1274, decode 53–66; expert cache 4447 slots, hit 62–79% |
 | V100 SXM2 32 GB (2nd host) | 32 GB | 125 GB | DeepSeek-V4.1-Flash IQ2_XXS 138 GB | prefill 160→627, decode 10–13 |
 | V100 SXM2 32 GB (2nd host) | 32 GB | 125 GB | Qwen3.8-Flash-Next UD-Q4_K_XL `.basalt` 77.5 GiB, 262k | prefill 1434–1466 → 1330 (131k), decode 68/147/72 |
 | V100 SXM2 32 GB (2nd host) | 32 GB | 125 GB | Inkling-2-Mini NVFP4 DQ8 19 GiB, 64k (512k prefill) | prefill 1427→467 (16k→512k), decode 121/216/102 |
