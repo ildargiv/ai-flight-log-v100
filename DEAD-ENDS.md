@@ -22,6 +22,15 @@
 | `An engine is serving; waiting for it to stop before updating.` ×10, RC 7, GPU при этом свободна (`5 MiB`) | `strata components install-file` не может переключить движок после собственного тест-старта | `strata update --force --no-control --stop-model --start-again --yes` (см. №015) |
 | после апдейта на 8080 оказался не тот профиль | `--start-again` поднимает дефолтный run-конфиг | Остановить поднявшийся профиль и запустить нужный fresh |
 
+## Lapilli/Basalt на Volta
+
+| Симптом | Диагноз | Делать вместо |
+|---|---|---|
+| `no kernel image is available for execution on the device` (window-gemm) при сборке v0.6 под sm_70 | `basalt_arch_120a` на CUDA 12.8+ компилирует Qwen/Jina-ядра только под `sm_120a` | Локальный патч `CMakeLists.txt` (Volta-совместимые заголовки, `CUDA_ARCHITECTURES=70`), бэкап `CMakeLists.txt.pre-sm70-fix` (№021) |
+| скачанный `Inkling-2-Mini-NVFP4-DQ8.basalt` или `Hy4-flash-NVFP4.basalt` не грузится | Бинарник собран с `BASALT_MODELS=qwen4exp` — семейств `inkling2`/`hy4flash` в нём нет | Пересборка с `BASALT_MODELS=qwen4exp,inkling2,hy4flash` (№020, №021) |
+| `kill -INT` не останавливает `basalt serve`, порт 8080 занят | Процесс `.venv/bin/python -m serve.server` игнорирует SIGINT | `SIGTERM` → проверить `ss -ltnp \| grep :8080` → `SIGKILL` (№020) |
+| `basalt-bench` пишет `--max-context 133249`, хотя в сервисе 262144 | bench поднимает движок со своим контекстом | Для рукавов ≥131k поднимать сервер вручную с `--max-context 262144` и мерить через API (№020) |
+
 ## Конфиг и «улучшения», которые не доезжают до движка
 
 | Симптом | Диагноз | Делать вместо |

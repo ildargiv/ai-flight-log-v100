@@ -131,8 +131,8 @@ curl -s http://127.0.0.1:8080/health
 1. **Проверить, что тумблеры вообще в процессе.** В №019 их в живом `environ` не оказалось ни одного,
    хотя для IQ3_S это +5.5…+10% prefill и +5…7% decode (№017). Proof обязателен:
    `tr '\0' '\n' < /proc/$(pgrep -x strata)/environ | grep '^STRATA_'`.
-2. **Гипотеза (не проверена, кандидат №020):** уменьшать `--kv-resident` (32768 → 16384/8192),
-   чтобы отдать VRAM экспертному кэшу — именно он объясает основную часть отставания.
+2. **Гипотеза (не проверена, кандидат на отдельную запись — №020 занят Basalt):** уменьшать `--kv-resident` (32768 → 16384/8192),
+   чтобы отдать VRAM экспертному кэшу — именно он объясняет основную часть отставания.
 
 
 ---
@@ -153,6 +153,49 @@ curl -s http://127.0.0.1:8080/health
 
 Вывод для повторяющих: на Volta эта модель живая, но медленная; prefill растёт с длиной, decode
 плоский ~10–13. NVMe под пакет даёт +11–16% prefill (наблюдение, не A/B).
+
+---
+
+## Lapilli/Basalt v0.6.0-v100.1 на V100 SXM2 32 GB (`.basalt`-паки)
+
+Подтверждение: [№020](journal/entries/020.md) (Qwen3.8-Flash-Next UD-Q4_K_XL),
+[№021](journal/entries/021.md) (Inkling 2 Mini NVFP4 DQ8), сырьё:
+[`results/2026-11-28-v100-sxm2-basalt-v06-vs-v04/`](results/2026-11-28-v100-sxm2-basalt-v06-vs-v04/),
+[`results/2026-11-28-v100-sxm2-inkling2-mini-nvfp4-dq8/`](results/2026-11-28-v100-sxm2-inkling2-mini-nvfp4-dq8/).
+
+Метео: второй хост `omarchy` — Xeon E5-2673 v3 (24 потока, **без AVX-512** → expert-ядра на AVX-2),
+125 ГиБ RAM, driver 580.178.04, CUDA 12.9.86, gcc-14.
+
+Сборка под sm_70 (389/389 целей, ошибок нет):
+
+```bash
+cmake -S . -B build70-v06 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=70 -DBASALT_MODELS=qwen4exp,inkling2,hy4flash \
+  -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc \
+  -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/gcc-14 \
+  -DCMAKE_C_COMPILER=/usr/bin/gcc-14 -DCMAKE_CXX_COMPILER=/usr/bin/g++-14 \
+  -DCMAKE_CUDA_FLAGS="-allow-unsupported-compiler" -DCMAKE_CUDA_RUNTIME_LIBRARY=Shared
+cmake --build build70-v06 -j 8
+```
+
+Для Inkling/`hy4flash` на CUDA 12.8+ дополнительно нужен патч `CMakeLists.txt`: `basalt_arch_120a`
+компилирует Qwen/Jina-ядра только под `sm_120a`, иначе window-gemm падает с `no kernel image is
+available for execution on the device`. Бэкап патча — `CMakeLists.txt.pre-sm70-fix` (№021).
+
+Сервис Qwen Flash-Next на 262k:
+
+```bash
+bin/basalt serve --config configs/serve-262k-v06.json --reasoning-budget-tokens 256
+```
+
+| Модель | Контекст | prefill tok/s | decode tok/s |
+|---|---|---|---|
+| Qwen3.8-Flash-Next UD-Q4_K_XL (77.5 GiB) | 262144 (bench 133249) | 1437.5 / 1465.5 / 1456.5 / 1330 (16k/32k/64k/131k) | 68.4 / 146.8 / 72.2 (conv/struct/prose) |
+| Inkling-2-Mini NVFP4 DQ8 (19 GiB) | 65536 (глубокий 505469) | 1427 / 1352 / 1218; 1019 / 680 / 467 (16k/32k/64k; 131k/262k/524k) | 121.2 / 215.7 / 101.6 |
+
+Важно: v0.6 против v0.4 — без регрессии и без доказанного выигрыша (все дельты ≤1.5%, `-r 1`).
+Inkling на 512k идёт с вытеснением экспертов в RAM (`ram_experts_mib=7059`), decode после длинного
+prefill падает до ~26 tok/s. Не якорь.
 
 ---
 
