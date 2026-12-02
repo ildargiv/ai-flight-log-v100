@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation</title>
+<meta name="description" content="No. 010 · 2026-11-05 · engine n/a cuBLAS 12.9 harness, repaired · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation Motive: No. 008-i left …">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/010.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation">
+<meta property="og:description" content="No. 010 · 2026-11-05 · engine n/a cuBLAS 12.9 harness, repaired · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation Motive: No. 008-i left …">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/010.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation">
+<meta name="twitter:description" content="No. 010 · 2026-11-05 · engine n/a cuBLAS 12.9 harness, repaired · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation Motive: No. 008-i left …">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation", "name": "No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/010.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/010.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 010", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/010.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-010-2026-11-05-engine-na-cublas-129-harness-repaired-gemm-bis-fp32-and-bf16-measured-after-all-and-bf16-is-emulation">No. 010 · 2026-11-05 · engine n/a (cuBLAS 12.9 harness, repaired) · GEMM-bis: FP32 and BF16 measured after all, and BF16 is emulation</h2>
+<p><strong>Motive:</strong> No. 008-i left D/E unmeasured (buffer bug + sticky CUDA error). The fix is committed
+separately (fp32-sized allocations for Sgemm); the run is exactly like No. 008 — server stopped,
+4096³, 15 s plateau ×3, dmon sample. Raw: <code>results/gemm-bis/</code> (do not mix with <code>results/gemm/</code> —
+that is No. 008).</p>
+<h3 id="numbers-three-repeats-tfs">Numbers (three repeats, TF/s)</h3>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">run1</th>
+<th style="text-align: right;">run2</th>
+<th style="text-align: right;">run3</th>
+<th style="text-align: right;">median</th>
+<th>vs nameplate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. FP16 in, FP32 accumulate</td>
+<td style="text-align: right;">97.22</td>
+<td style="text-align: right;">90.62</td>
+<td style="text-align: right;">90.12</td>
+<td style="text-align: right;"><strong>90.62</strong></td>
+<td>72% of 125</td>
+</tr>
+<tr>
+<td>B. FP16 accumulate</td>
+<td style="text-align: right;">99.81</td>
+<td style="text-align: right;">93.53</td>
+<td style="text-align: right;">92.25</td>
+<td style="text-align: right;">93.53</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C. (duplicate of B)</td>
+<td style="text-align: right;">94.93</td>
+<td style="text-align: right;">93.11</td>
+<td style="text-align: right;">92.10</td>
+<td style="text-align: right;">93.11</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D. FP32 pedantic</td>
+<td style="text-align: right;">13.69</td>
+<td style="text-align: right;">13.69</td>
+<td style="text-align: right;">13.57</td>
+<td style="text-align: right;"><strong>13.69</strong></td>
+<td>87% of 15.7</td>
+</tr>
+<tr>
+<td>E. BF16 in, FP32 accumulate</td>
+<td style="text-align: right;">9.78</td>
+<td style="text-align: right;">9.90</td>
+<td style="text-align: right;">9.74</td>
+<td style="text-align: right;"><strong>9.78</strong></td>
+<td>11× slower than the fp16 path</td>
+</tr>
+</tbody>
+</table>
+<p>Reproducibility: A = 90.62 vs 90.75 in No. 008-i (<strong>+0.15%</strong> — harness stable); the same pattern
+run1 cold (97) → warmed (90) — the adapter's thermal effect confirmed by a second independent run.
+B vs C again differ ~5% with an identical call — the same noise calibration as No. 008-i.</p>
+<h3 id="main-conclusion-bf16">Main conclusion (BF16)</h3>
+<p>cuBLAS on sm_70 <strong>accepts</strong> BF16 inputs and computes — but at <strong>9.78 TF/s, via an emulation path</strong>
+(slower even than fp32 Sgemm). Volta has no native BF16 tensor cores — the nameplate is right,
+"accepted" ≠ "accelerated". This exactly justifies the engine's architectural decision:
+<code>STRATA_BF16_TC</code> runs BF16 projections through an <strong>FP16</strong> conversion (90 TF/s vs 9.8 — ×9 gain).
+For the journal it closes the question "maybe BF16 natively?" — no, by number, not by reading docs.</p>
+<h3 id="end-of-the-gemm-line">End of the GEMM line</h3>
+<p>The full Volta rate table on this machine: fp16-tensor 90.6 / bf16 emulation 9.8 / fp32 13.7.
+There is no unlock and nowhere to get one; the formal runbook gap (COMPUTE_16F) was closed in
+No. 008-i. The line is complete — we return to it only if the driver/card changes.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

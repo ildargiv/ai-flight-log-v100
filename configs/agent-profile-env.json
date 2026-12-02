@@ -1,5 +1,5 @@
 {
-  "_note": "env-объект агентского профиля (lan-open) после №013; канал доставки — config env, применяется при fresh start (restart-migration НОВЫЕ ключи не подхватывает — см. RULES #9)",
+  "_note": "agent-profile env object (lan-open) after No. 013; delivery channel is config env, applied on a fresh start (restart-migration does NOT pick up NEW keys - see RULES #9)",
   "STRATA_SM70_TABLE": "1",
   "STRATA_FUSE_DECODE": "1",
   "STRATA_ARGMAX_ROWS_SM70": "1",

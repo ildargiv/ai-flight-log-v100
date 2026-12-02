@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight-log journal — all entries (English)</title>
+<meta name="description" content="Index of 22 append-only dated entries on Tesla V100 32GB LLM inference; kind/class; machine feed.jsonl; raw results; 16 GB scope pointer.">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="Flight-log journal — all entries (English)">
+<meta property="og:description" content="Index of 22 append-only dated entries on Tesla V100 32GB LLM inference; kind/class; machine feed.jsonl; raw results; 16 GB scope pointer.">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/index.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flight-log journal — all entries (English)">
+<meta name="twitter:description" content="Index of 22 append-only dated entries on Tesla V100 32GB LLM inference; kind/class; machine feed.jsonl; raw results; 16 GB scope pointer.">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h1 id="flight-log">Flight log</h1>
+<p>Index of dated entries. <strong>Language policy:</strong> English-only (US); entries, rules, template, and this
+index are English; quoted engine output is verbatim; raw <code>logs/</code> may contain original-language
+fragments preserved as evidence. <strong>Append-only</strong> — corrections are new <code>correction</code> entries, see
+<a href="../rules.html"><code>../RULES.md</code></a>. Anchor line: see <a href="../index.html#model-and-configuration"><code>../README.md</code></a>.</p>
+<p><strong>Scope:</strong> Tesla V100 <strong>32 GB</strong> cards (SXM2 <code>10de:1db5</code>, PCIe 32 GB). 16 GB tests live in
+<a href="https://github.com/ildargiv/ai-flight-log-v100-16gb"><code>ai-flight-log-v100-16gb</code></a>; No. 019 was a 16 GB
+test published here before the split — see the pointer <a href="022.html">No. 022</a>.</p>
+<p><strong>Machine feed:</strong> <a href="../data/feed.jsonl"><code>feed.jsonl</code></a> (schema in <code>RULES.md</code> #7). <strong>Raw runs:</strong>
+<a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/results"><code>../results/</code></a>. <strong>Terminology:</strong> <a href="../glossary.html"><code>../GLOSSARY.md</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Date</th>
+<th>Engine</th>
+<th>Kind / class</th>
+<th>Summary (EN)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="001.html">001</a></td>
+<td>2026-11-05</td>
+<td>0.1.56 → 0.1.57-cuda12</td>
+<td>mixed / driver + hardware + config + operator + harness</td>
+<td>V100 brought up: 595 cannot see Volta, SXM2 adapter link fell to x1, a 3060-era service capped 187 W, <code>user_args</code> is the only config channel; first n=1 numbers prefill 998–1633 / decode 75.5–81.1.</td>
+</tr>
+<tr>
+<td><a href="002.html">002</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>success / bench (anchor)</td>
+<td>standard-v1 complete, <strong>21/21</strong>, sanity <strong>12/12</strong>, n=3 idle: prefill <strong>1280</strong> (4k) / <strong>1584</strong> (16k), decode <strong>72.8 / 71.9</strong>, short 90.8, TTFT 0.71–10.37 s. Anchor line.</td>
+</tr>
+<tr>
+<td><a href="003.html">003</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>success / bench</td>
+<td>Needle 32k/128k × depths 10/50/90: <strong>6/6 FOUND</strong>; fresh-read prefill 1560 / 1364 tok/s; depth-90 arms inherit the prefix and are not anchorable; 262k label skipped (larger than context).</td>
+</tr>
+<tr>
+<td><a href="004.html">004</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>success / bench, <code>under-traffic</code></td>
+<td>Needle 250k label / <strong>200,852</strong> actual tokens × 10/50/90: <strong>3/3 FOUND</strong>; anchor prefill curve 1560 → 1364 → <strong>1271</strong> tok/s at 26.5K/106K/201K.</td>
+</tr>
+<tr>
+<td><a href="005.html">005</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>success / bench (anchor)</td>
+<td>Decode anchor n=4 idle: <strong>70.4 / 68.6 / 63.4</strong> tok/s at 4.5K/35K/139K; prefill plateau 1417–1554; the short arm (105.5 ±20) is speculative-acceptance noise, not anchorable.</td>
+</tr>
+<tr>
+<td><a href="006.html">006</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>failure-expected / harness</td>
+<td>Paired A/B <code>PF_WMMA</code> at 35K, n=4: prefill <strong>−0.1%</strong> against a claimed +10%; decode within overlapping ranges. Later invalidated by No. 012 — the toggle never reached the engine.</td>
+</tr>
+<tr>
+<td><a href="007.html">007</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>neutral / tuning</td>
+<td><code>engine calibrate</code> (703 s, exclusive): defaults win on every axis, <code>settings {}</code> — nothing to apply; lead: expert cache 15,162 vs 11,857 slots.</td>
+</tr>
+<tr>
+<td><a href="008.html">008</a></td>
+<td>2026-11-05</td>
+<td>n/a (cuBLAS harness)</td>
+<td>invalid / harness</td>
+<td><strong>INVALID</strong> — published before the run finished; its 134.5 TF/s and BF16 numbers were never measured. Superseded by 008-i.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/008-i.md">008-i</a></td>
+<td>2026-11-05</td>
+<td>cuBLAS 12.9</td>
+<td>correction / harness</td>
+<td>Real GEMM: fp16→fp32 median <strong>90.75 TF/s</strong>; <code>COMPUTE_16F</code> accepted on Volta; D/E refused by a harness bug; new rule: no entry before raw files exist.</td>
+</tr>
+<tr>
+<td><a href="009.html">009</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>correction / config</td>
+<td>"Conv-cache squeezes the expert cache" <strong>refuted</strong>: 15,289 slots / 24.81 GiB in both arms; the 66–75% hit rate was the double-launch race; clean hit 93.0–97.9%.</td>
+</tr>
+<tr>
+<td><a href="010.html">010</a></td>
+<td>2026-11-05</td>
+<td>cuBLAS 12.9 (repaired)</td>
+<td>success / bench</td>
+<td>GEMM-bis all arms: fp16→fp32 <strong>90.62</strong> (reproduces 008-i within 0.15%), FP32 <strong>13.69</strong>, BF16 accepted but <strong>emulated 9.78 TF/s</strong> — slower than FP32, no native path.</td>
+</tr>
+<tr>
+<td><a href="011.html">011</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>success / tuning</td>
+<td>Verified <code>GDN_REC_WARP=2</code> A/B (environ proof): prefill 1559.3 vs 1554.7 = <strong>+0.3%</strong>, under noise; stays off.</td>
+</tr>
+<tr>
+<td><a href="012.html">012</a></td>
+<td>2026-11-05</td>
+<td>0.1.57-cuda12</td>
+<td>correction / config</td>
+<td><strong>Correction to No. 006</strong>: the toggle never reached the engine. Verified <code>PF_WMMA</code> = <strong>+9.4%</strong> prefill (1701.0 vs 1554.7, n=4, 13/16 pairs); adoption awaits a quality A/B.</td>
+</tr>
+<tr>
+<td><a href="013.html">013</a></td>
+<td>2026-11-06</td>
+<td>0.1.57-cuda12</td>
+<td>success / bench</td>
+<td>Quality A/B <code>PF_WMMA</code>: <strong>20/20 vs 20/20</strong>, 19/20 sha-identical (the one diff is JSON whitespace, also present inside stock); speed direction reproduced; adopted in the agent profile, anchor stays stock.</td>
+</tr>
+<tr>
+<td><a href="014.html">014</a></td>
+<td>2026-11-09</td>
+<td>llama-dspine <code>d493f84</code> (sm_70) / 0.1.59 install</td>
+<td>mixed / engine + harness</td>
+<td>27B drafter bake-off: DFlash2 ≈2× confirmed (IQ3_XXS <strong>67.76</strong> tok/s, 54.1%, acc_len 4.78); UD-Q4_K_M DFlash2 76.26 vs MTP 74.57; DSpine arm not confirmed (no code bridge).</td>
+</tr>
+<tr>
+<td><a href="015.html">015</a></td>
+<td>2026-11-09</td>
+<td>0.1.57 → 0.1.59-cuda12</td>
+<td>mixed / engine + config</td>
+<td>Live fresh A/B: <code>PF_WMMA</code> prefill <strong>+8.3%</strong> (0.1.57) and <strong>+10.0%</strong> (0.1.59); 0.1.59 itself no speed gain (−0.2 / −0.95%); the env key is lost on migration/update — environ proof mandatory.</td>
+</tr>
+<tr>
+<td><a href="016.html">016</a></td>
+<td>2026-11-09</td>
+<td>llama-dspine <code>d493f84</code> + Strata 0.1.59</td>
+<td>mixed / engine + config + harness</td>
+<td>27B: DSpine activation fixed and confirmed; IQ3_XXS DFlash2 n7 <strong>71.08</strong> tok/s, UD-Q4_K_M DSpine n15 <strong>80.84</strong> (copy 123.7), max context n8 ≥229,376; Flash-Next <code>draft-conf 0.65</code> acceptance 85%.</td>
+</tr>
+<tr>
+<td><a href="017.html">017</a></td>
+<td>2026-11-08</td>
+<td>0.1.56-cuda12</td>
+<td>success / bench</td>
+<td><strong>V100 PCIe 32 GB + IQ3_S</strong>: the sm_70 recipe transfers — <code>PF_WMMA</code> <strong>+5.5%</strong> prefill, decode core <strong>+5…+7%</strong> (11/12 pairs), quality <strong>24/24</strong> byte-identical.</td>
+</tr>
+<tr>
+<td><a href="018.html">018</a></td>
+<td>2026-11-20</td>
+<td>strata-dsv41 0.1.59 (sm_70)</td>
+<td>success / bench</td>
+<td>DeepSeek-V4.1-Flash <strong>IQ2_XXS 2.00 bpw</strong> context line on host 2: prefill <strong>160 → 627</strong>, decode <strong>12.1 → 10.4</strong>, TTFT 6.4 → 209 s over 1k→128k; NVMe under the pack +11–16% (observation).</td>
+</tr>
+<tr>
+<td><a href="019.html">019</a></td>
+<td>2026-11-23</td>
+<td>0.1.60-cuda12 / Control 0.1.61</td>
+<td>mixed / bench + config + hardware + harness, <code>under-traffic</code></td>
+<td><strong>16 GB-card test</strong> (canonical copy: sibling No. 013). IQ3_S 78 GB at 262,144 still serves; expert cache <strong>4,447 slots / 8.48 GiB</strong>, hit 62–79%; prefill 624/670 (4k), 1274 (17k), decode 53.0/66.2/64.4; five sm_70 switches absent from environ.</td>
+</tr>
+<tr>
+<td><a href="020.html">020</a></td>
+<td>2026-11-28</td>
+<td>Lapilli/Basalt v0.6.0-v100.1 (<code>6f0a1e6b</code>)</td>
+<td>mixed / bench + engine + config</td>
+<td>Basalt v0.4 → v0.6 on Flash-Next UD-Q4_K_XL: no regression and no proven win — prefill 1437.5/1465.5/1456.5/1330 vs 1436.5/1470/1458/1332, decode 68.4/146.8/72.2 vs 67.1/145.4/72.5 (all ≤1.9%, <code>-r 1</code>); smoke <code>PONG v06</code>, load 192.6 s.</td>
+</tr>
+<tr>
+<td><a href="021.html">021</a></td>
+<td>2026-11-28</td>
+<td>Lapilli/Basalt v0.6.0-v100.1 (<code>6f0a1e6bca-dirty</code>)</td>
+<td>mixed / bench + engine + build</td>
+<td>Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode <strong>121/216/102</strong> tok/s, prefill 1427→1218 (16k→64k) and 1019/680/467 (131k/262k/524k); <strong>512k prefill without OOM</strong>; sm_70 needs a local CMake patch.</td>
+</tr>
+<tr>
+<td><a href="022.html">022</a></td>
+<td>2026-12-02</td>
+<td>— (scope note)</td>
+<td>neutral / scope</td>
+<td><strong>No. 019 is a 16 GB-card test</strong>; its canonical copy is No. 013 in <code>ai-flight-log-v100-16gb</code>. Numbers unchanged, No. 019 stays in history, the 32 GB anchor is unaffected.</td>
+</tr>
+</tbody>
+</table>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

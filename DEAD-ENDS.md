@@ -1,60 +1,63 @@
-# DEAD ENDS — что на Tesla V100 уже проверено и не работает (не повторяй)
+# DEAD ENDS — already proven not to work on a Tesla V100 32 GB (do not repeat)
 
-Каждая строка: **симптом дословно → почему → что делать вместо**. Симптом приведён именно той строкой,
-которую видишь в логе, — так это находится поиском. Источник: журнал, ссылки в конце.
+Each row: **verbatim symptom → why → what to do instead**. The symptom is the exact line you see in
+the log, so it can be found by search. Source: the journal, links at the end.
 
-## Железо и драйвер
+Scope: **32 GB** cards. The 16 GB line has its own catalogue in
+[`ai-flight-log-v100-16gb`](https://github.com/ildargiv/ai-flight-log-v100-16gb).
 
-| Симптом | Диагноз | Делать вместо |
+## Hardware and driver
+
+| Symptom | Diagnosis | Do instead |
 |---|---|---|
-| `nvidia-smi` не видит карту после установки нового драйвера | Драйвер **595-open не поддерживает Volta**: сама ветка + open-модуль (Turing+) | `nvidia-driver-580-server` (`580.178.04`). R580 — последняя ветка с Volta |
-| decode **47.5** вместо 75+, при этом карта та же | PCIe-линк сел в **`LnkSta: 8GT/s x1 (downgraded)`** — плохое посаживание SXM2-адаптера | Перепосадить карту; проверять `lspci -vvv` → `LnkSta` до любых замеров |
-| decode просел после первой перезагрузки сервиса, карта «тихая» | Сервис-наследие с RTX 3060 резал мощность до **187 Вт** | `nvidia-smi -pl 300` + юнит с лимитом; проверять `power.limit` после каждого изменения |
-| `BF16` «принят», но медленно | На sm_70 BF16 **эмулируется**: 9.78 TF/s против FP32 13.69 и FP16→FP32 90.75 | Никогда не гнать BF16 на Volta; движок правильно конвертит в FP16 (`STRATA_BF16_TC`) |
-| хочется CUDA 13 / новые фичи | CUDA 13 и SM100-стек на Volta не запускаются физически; поддержка Volta — security-only до ~2028 | CUDA 12.x, sm_70-сборки |
+| `nvidia-smi` does not see the card after a new driver install | Driver **595-open does not support Volta**: the branch itself + the open module (Turing+) | `nvidia-driver-580-server` (`580.178.04`). R580 is the last branch with Volta |
+| decode **47.5** instead of 75+, same card | PCIe link fell to **`LnkSta: 8GT/s x1 (downgraded)`** — bad SXM2 adapter seating | Reseat the card; check `lspci -vvv` → `LnkSta` before any measurement |
+| decode dropped after the first service reboot, card looks "quiet" | A leftover RTX 3060 service capped power to **187 W** | `nvidia-smi -pl 300` + a unit with the limit; check `power.limit` after every change |
+| `BF16` is "accepted" but slow | On sm_70 BF16 is **emulated**: 9.78 TF/s vs FP32 13.69 and FP16→FP32 90.75 | Never run BF16 on Volta; the engine correctly converts to FP16 (`STRATA_BF16_TC`) |
+| you want CUDA 13 / new features | CUDA 13 and the SM100 stack physically do not run on Volta; Volta support is security-only to ~2028 | CUDA 12.x, sm_70 builds |
 
-## Движок и установка
+## Engine and installation
 
-| Симптом | Диагноз | Делать вместо |
+| Symptom | Diagnosis | Do instead |
 |---|---|---|
-| `404` на cuda12-ассет в GitHub-релизах | Готовый **cuda12-движок лежит только в подписном фиде**, не в релизах | `strata update` / `strata components` из фида |
-| `setup.py --cuda 12` начинает заново качать 47 ГБ модели | Не видит менеджер компонентов | Симлинк `engine-cuda12/` + флаг `--gguf-dir` |
-| `An engine is serving; waiting for it to stop before updating.` ×10, RC 7, GPU при этом свободна (`5 MiB`) | `strata components install-file` не может переключить движок после собственного тест-старта | `strata update --force --no-control --stop-model --start-again --yes` (см. №015) |
-| после апдейта на 8080 оказался не тот профиль | `--start-again` поднимает дефолтный run-конфиг | Остановить поднявшийся профиль и запустить нужный fresh |
+| `404` on the cuda12 asset in GitHub releases | The ready **cuda12 engine lives only in the signed feed**, not in releases | `strata update` / `strata components` from the feed |
+| `setup.py --cuda 12` starts re-downloading the 47 GB model | It does not see the component manager | Symlink `engine-cuda12/` + the `--gguf-dir` flag |
+| `An engine is serving; waiting for it to stop before updating.` ×10, RC 7, GPU free (`5 MiB`) | `strata components install-file` cannot switch the engine after its own test start | `strata update --force --no-control --stop-model --start-again --yes` (No. 015) |
+| after the update port 8080 serves the wrong profile | `--start-again` brings up the default run config | Stop the profile that came up and start the needed one fresh |
 
-## Lapilli/Basalt на Volta
+## Lapilli/Basalt on Volta
 
-| Симптом | Диагноз | Делать вместо |
+| Symptom | Diagnosis | Do instead |
 |---|---|---|
-| `no kernel image is available for execution on the device` (window-gemm) при сборке v0.6 под sm_70 | `basalt_arch_120a` на CUDA 12.8+ компилирует Qwen/Jina-ядра только под `sm_120a` | Локальный патч `CMakeLists.txt` (Volta-совместимые заголовки, `CUDA_ARCHITECTURES=70`), бэкап `CMakeLists.txt.pre-sm70-fix` (№021) |
-| скачанный `Inkling-2-Mini-NVFP4-DQ8.basalt` или `Hy4-flash-NVFP4.basalt` не грузится | Бинарник собран с `BASALT_MODELS=qwen4exp` — семейств `inkling2`/`hy4flash` в нём нет | Пересборка с `BASALT_MODELS=qwen4exp,inkling2,hy4flash` (№020, №021) |
-| `kill -INT` не останавливает `basalt serve`, порт 8080 занят | Процесс `.venv/bin/python -m serve.server` игнорирует SIGINT | `SIGTERM` → проверить `ss -ltnp \| grep :8080` → `SIGKILL` (№020) |
-| `basalt-bench` пишет `--max-context 133249`, хотя в сервисе 262144 | bench поднимает движок со своим контекстом | Для рукавов ≥131k поднимать сервер вручную с `--max-context 262144` и мерить через API (№020) |
+| `no kernel image is available for execution on the device` (window-gemm) building v0.6 for sm_70 | `basalt_arch_120a` on CUDA 12.8+ compiles Qwen/Jina kernels only for `sm_120a` | Local `CMakeLists.txt` patch (Volta-compatible headers, `CUDA_ARCHITECTURES=70`), backup `CMakeLists.txt.pre-sm70-fix` (No. 021) |
+| downloaded `Inkling-2-Mini-NVFP4-DQ8.basalt` or `Hy4-flash-NVFP4.basalt` does not load | The binary was built with `BASALT_MODELS=qwen4exp` — no `inkling2`/`hy4flash` families in it | Rebuild with `BASALT_MODELS=qwen4exp,inkling2,hy4flash` (No. 020, No. 021) |
+| `kill -INT` does not stop `basalt serve`, port 8080 stays busy | The `.venv/bin/python -m serve.server` process ignores SIGINT | `SIGTERM` → check `ss -ltnp \| grep :8080` → `SIGKILL` (No. 020) |
+| `basalt-bench` reports `--max-context 133249` although the service is 262144 | bench brings up the engine with its own context | For arms ≥131k, start the server manually with `--max-context 262144` and measure through the API (No. 020) |
 
-## Конфиг и «улучшения», которые не доезжают до движка
+## Config and "improvements" that never reach the engine
 
-| Симптом | Диагноз | Делать вместо |
+| Symptom | Diagnosis | Do instead |
 |---|---|---|
-| `PF_WMMA` даёт `−0.1%` при обещанных `+10%` | **Тумблер не попал в процесс**: preset-extra теряется при migration-restart | Проверять environ живого движка перед замером: `pid=$(pgrep -x strata-host); tr '\0' '\n' < /proc/$pid/environ \| grep '^STRATA_'`. Перезапуск с `--set STRATA_PF_WMMA=1` |
-| `tr '\0' '\n' < /proc/$pid/environ` пустой, а `STRATA_*` точно заданы | proof поймал не тот процесс (`pgrep -f 'strata --serve'` матчится собственной командной строкой) или bash-обёртку | `pgrep -x strata-host` (имя бинарника — `strata-host`) |
-| env-ключ без префикса не читается | В `env` конфига ключ без `STRATA_` молча игнорируется | Только `STRATA_…` |
-| ручные правки `args` в run-конфиге пропали | runtime перегенерирует конфиг из пресета | Править только `user_args`; миграция профиля — `--allow-source-migration --if-source-sha256` из `--plan` |
-| `--conversation-cache-mib 0` не отключил парковку | дефолт 4 слота / 8 ГиБ остаётся | Отключение — через явные `user_args`, проверять по логу `conversation cache:` |
-| движок локает PLE-таблицу и decode проседает на 13–18% | замок вытесняет page cache, через который читается expert arena | Стартер с `ulimit -l 8192` (см. `WORKING.md`) |
+| `PF_WMMA` gives `−0.1%` against a promised `+10%` | **The toggle never reached the process**: preset-extra is lost on migration-restart | Check the live engine environ before measuring: `pid=$(pgrep -x strata-host); tr '\0' '\n' < /proc/$pid/environ \| grep '^STRATA_'`. Restart with `--set STRATA_PF_WMMA=1` |
+| `tr '\0' '\n' < /proc/$pid/environ` is empty although `STRATA_*` is definitely set | The proof caught the wrong process (`pgrep -f 'strata --serve'` matches its own command line) or a bash wrapper | `pgrep -x strata-host` (the binary is named `strata-host`) |
+| an env key without a prefix is not read | In the config `env`, a key without `STRATA_` is silently ignored | Only `STRATA_…` |
+| manual edits to `args` in the run config disappeared | The runtime regenerates the config from the preset | Edit only `user_args`; profile migration — `--allow-source-migration --if-source-sha256` from `--plan` |
+| `--conversation-cache-mib 0` did not disable parking | The default of 4 slots / 8 GiB remains | Disable through explicit `user_args`, verify by the `conversation cache:` log line |
+| the engine locks the PLE table and decode drops 13–18% | The lock evicts the page cache through which the expert arena is read | Starter with `ulimit -l 8192` (see `WORKING.md`) |
 
-## Замеры, которые ничего не значат
+## Measurements that mean nothing
 
-| Симптом | Диагноз | Делать вместо |
+| Symptom | Diagnosis | Do instead |
 |---|---|---|
-| decode «90.8» на коротком промпте | шум спекулятивной приёмки (73–114 в одном плече) | короткий рукав не якорируется |
-| первый круг A/B после паузы проигрывает весь | холодный кэш модели (78 ГБ не влезают в 64 ГиБ RAM) | круг после простоя = warm-up, отбросить |
-| `strata bench run --profile iq3_s` → `profile 'iq3_s' is not saved` | установленный run-конфиг не является сохранённым профилем | `strata profile create NAME --from-config <file>` |
-| `strata bench compare` → `unsupported benchmark report` | валидатор ждёт serving-сьют с `phases`, а не standard-v1 | дельты считать из `results.json` по `summaries` |
-| цифры из браузера/HTTP-стрима не сходятся с логом | тайминги стрима врут | брать engine timings и строку `prompt N = reused + read` |
-| запись опубликована раньше, чем домерена | №008: цифры 134.5 / 113.7 TF/s не существовали | не коммитить, пока нет сырых файлов в `results/` |
+| decode "90.8" on a short prompt | speculative-acceptance noise (73–114 within one arm) | the short arm is not anchorable |
+| the first A/B round after a pause loses everything | cold model cache (78 GB do not fit 64 GiB RAM) | the round after a pause = warm-up, discard |
+| `strata bench run --profile iq3_s` → `profile 'iq3_s' is not saved` | the installed run config is not a saved profile | `strata profile create NAME --from-config <file>` |
+| `strata bench compare` → `unsupported benchmark report` | the validator expects a serving suite with `phases`, not standard-v1 | compute deltas from `results.json` via the `summaries` block |
+| browser/HTTP-stream numbers do not match the log | stream timings lie | take engine timings and the `prompt N = reused + read` line |
+| an entry was published before the run finished | No. 008: the 134.5 / 113.7 TF/s numbers never existed | do not commit until raw files exist in `results/` |
 
-## Частые грабли оператора (уже оплачены)
+## Common operator traps (already paid for)
 
-- `sudo -S` и heredoc спорят за один и тот же stdin → пароль съедается.
-- Убийство не того PID (совпало с собственной командой в `pgrep`).
-- Автостарт сервиса устроил гонку с ручным запуском движка → двойной инстанс и ложный hit-rate 66–75%.
+- `sudo -S` and a heredoc fight over the same stdin → the password gets eaten.
+- Killing the wrong PID (it matched your own command in `pgrep`).
+- A service autostart raced a manual engine start → double instance and a false 66–75% hit rate.

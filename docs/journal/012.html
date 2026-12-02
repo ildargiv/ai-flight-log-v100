@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives +9.4% prefill</title>
+<meta name="description" content="No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PFWMMA with verified application gives +9.4% prefill What was wrong in No. 006 Entry N…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/012.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives +9.4% prefill">
+<meta property="og:description" content="No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PFWMMA with verified application gives +9.4% prefill What was wrong in No. 006 Entry N…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/012.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives +9.4% prefill">
+<meta name="twitter:description" content="No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PFWMMA with verified application gives +9.4% prefill What was wrong in No. 006 Entry N…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives +9.4% prefill", "name": "No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives +9.4% prefill", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/012.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/012.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 012", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/012.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-012-2026-11-05-engine-0157-cuda12-correction-to-no-006-pf_wmma-with-verified-application-gives-94-prefill">No. 012 · 2026-11-05 · engine 0.1.57-cuda12 · CORRECTION to No. 006: PF_WMMA with verified application gives <strong>+9.4%</strong> prefill</h2>
+<h3 id="what-was-wrong-in-no-006">What was wrong in No. 006</h3>
+<p>Entry No. 006 ("−0.1%, the claimed +10% is absent") was <strong>an incorrect measurement, not an
+observation</strong>: the toggle was set in the preset's <code>extra</code>, and migration-restart rebuilds the config
+from the installed channel — <code>STRATA_PF_WMMA</code> never reached the engine. The "ON side" of No. 006 was
+a second stock run; its −0.1% is actually our noise estimate (the same later came from the "on" side
+of pair2: +0.4%). The full mechanics are in <code>results/ab-gdn-2026-11-05/env_proof_mechanics.txt</code>; the
+rule was added to RULES #9.</p>
+<h3 id="correct-method">Correct method</h3>
+<p>Direct launch of <code>run-iq3_xxs.sh</code> with <code>STRATA_PF_WMMA=1</code> exported; proof BEFORE measurements:
+<code>/proc/$(pgrep -x strata-host)/environ</code> → <code>STRATA_PF_WMMA=1</code> visible, no GDN key (a clean
+single-factor difference). Control — verified stock from pair2 (<code>env_proof[baseline]: GDN=absent</code>),
+n=4. 4×35K fresh, warm-up discarded, all arms <code>reused==0</code>. Raw:
+<code>results/ab-pfwmma-verified-2026-11-05.jsonl</code>.</p>
+<h3 id="numbers-prefill-toks-35k">Numbers (prefill tok/s @35K)</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">rep1</th>
+<th style="text-align: right;">rep2</th>
+<th style="text-align: right;">rep3</th>
+<th style="text-align: right;">rep4</th>
+<th style="text-align: right;">median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stock (control)</td>
+<td style="text-align: right;">1677.5</td>
+<td style="text-align: right;">1567.3</td>
+<td style="text-align: right;">1542.0</td>
+<td style="text-align: right;">1533.8</td>
+<td style="text-align: right;">1554.7</td>
+</tr>
+<tr>
+<td>PF_WMMA=1</td>
+<td style="text-align: right;">1772.3</td>
+<td style="text-align: right;">1721.5</td>
+<td style="text-align: right;">1680.5</td>
+<td style="text-align: right;">1663.4</td>
+<td style="text-align: right;"><strong>1701.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Median delta <strong>+9.4%</strong> — exactly the community claim (+10%). Separation is almost complete (13 of 16
+pairs PF&gt;stock; the only overlap is the hot rep1 of the control 1677.5 vs the cold rep4 of PF
+1663.4). At n=4 this is "strong but not ironclad"; the direction and size agree with the community's
+independent measurement. Decode: 75.4 vs 70.3 — not the target path, the same warming by repeat, not
+claimed.</p>
+<h3 id="what-follows-and-what-does-not">What follows (and what does not)</h3>
+<ol>
+<li>The No. 006 verdict "the toggle did not arrive" is <strong>cancelled</strong>: it did not arrive in the engine,
+   not in the model.</li>
+<li><code>PF_WMMA</code> is <strong>not bit-exact</strong> (FP16 activations instead of q8_1 → answers differ). +9.4% prefill
+   is a real anchor candidate, but the <strong>adoption decision is made by a quality A/B</strong> (paired answers
+   on agent runs), not by speed. It does not enter the anchor line yet; stock remains the baseline for
+   release comparison.</li>
+<li>The channel mechanics are now part of the journal: an env flag is considered applied only after
+   proof from the live <code>strata-host</code> environ. The two earlier "ABSENT" results (No. 011 before the
+   proof version, and this analysis) are operator false negatives, recorded in the mechanics note.</li>
+</ol>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

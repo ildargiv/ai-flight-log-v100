@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart</title>
+<meta name="description" content="No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PFWMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; …">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/015.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart">
+<meta property="og:description" content="No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PFWMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; …">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/015.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart">
+<meta name="twitter:description" content="No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PFWMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; …">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart", "name": "No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart", "datePublished": "2026-11-09", "dateModified": "2026-11-09", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/015.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/015.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 015", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/015.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-015-2026-11-09-engines-0157-cuda12-0159-cuda12-pf_wmma-re-confirmed-in-the-live-agent-profile-0159-gives-no-speed-gain-on-the-same-line-the-toggle-is-lost-again-on-restart">No. 015 · 2026-11-09 · engines 0.1.57-cuda12 → 0.1.59-cuda12 · PF_WMMA re-confirmed in the live agent profile; 0.1.59 gives no speed gain on the same line; the toggle is lost again on restart</h2>
+<p><strong>Conditions:</strong> Tesla V100 SXM2-32GB, driver 580.178.04-server, PCIe 3.0 x16, 300 W limit; during the
+measurements 72–82 °C, pclk 1440–1530 MHz, peak draw ~126 W, no other tasks on the card. Profile
+<code>launch-lan-open</code>: IQ3_XXS 262144, <code>--kv int8 --kv-resident 32768</code>, conversation cache 12 slots /
+16384 MiB, prompt cache 12, dflash2 draft (<code>--spec 6 --draft-conf 0.5</code> in the live command line;
+metrics showed <code>spec 8</code>, <code>mtp_max 6</code>), starter with <code>ulimit -l 8192</code>. Engine 0.1.57-cuda12 updated to
+0.1.59-cuda12; Control stayed 0.1.57.</p>
+<p>Separately: external PR #1 with entry No. 014 is not merged yet. To avoid conflicting with its
+numbering, this entry is No. 015.</p>
+<h3 id="method">Method</h3>
+<p>Four separate fresh launches of the same profile, each with proof from the live engine's environ
+(<code>strata-host</code>), warm-up 36.8K discarded, 4×16K + 4×35K, greedy, <code>max_tokens=256</code>, unique nonce
+prefixes (all measured <code>cache_n=0</code>), timings — engine timings (<code>timings</code>), not the HTTP stream. Raw:
+<code>results/ab-pf-live-2026-11-09/</code>.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>PF_WMMA gives prefill on this card after the update too.</strong></li>
+<li><code>0.1.57 stock</code> → <code>0.1.57 + PF_WMMA</code>: median 16K prefill <strong>1437.3 → 1559.8 tok/s</strong>,
+    35K <strong>1481.2 → 1603.0 tok/s</strong>; paired deltas <strong>8/8 in favor of PF</strong>, median <strong>+8.3%</strong>,
+    range <strong>+6.6…+9.7%</strong>.</li>
+<li><code>0.1.59 stock</code> → <code>0.1.59 + PF_WMMA</code>: median 16K prefill <strong>1425.0 → 1544.8 tok/s</strong>,
+    35K <strong>1461.2 → 1608.3 tok/s</strong>; paired deltas <strong>8/8 in favor of PF</strong>, median <strong>+9.96%</strong>,
+    range <strong>+7.4…+14.8%</strong>.</li>
+<li>
+<p>This independently confirms No. 012 (+9.4% on SXM2) and external PR #1 (+5.5% on PCIe): the
+    toggle's effect is real and carries across 0.1.57/0.1.59.</p>
+</li>
+<li>
+<p><strong>0.1.59 gives no noticeable gain on this configuration.</strong></p>
+</li>
+<li><code>0.1.59 + PF</code> vs <code>0.1.57 + PF</code>: paired prefill <strong>−0.21%</strong> median (2/8 pairs favor 0.159), i.e.
+    within noise.</li>
+<li>
+<p><code>0.1.59 stock</code> vs <code>0.1.57 stock</code>: paired prefill <strong>−0.95%</strong> median, 0/8 pairs faster. Formally the
+    direction is negative, but the magnitude is &lt;1%; decode is unstable (see below), so the conclusion:
+    <strong>engine 0.1.59 is not a speed upgrade for this anchor</strong>.</p>
+</li>
+<li>
+<p>Live result: the server was left on <strong>0.1.59-cuda12 + <code>STRATA_PF_WMMA=1</code> in the agent profile</strong>,
+  proof: <code>/proc/&lt;strata-host&gt;/environ</code> contains <code>STRATA_PF_WMMA=1</code>, metrics: engine 0.1.59, expert
+  cache 25,407 MiB / 15,289 slots, VRAM free 798 MiB. The release anchor line stays stock; PF remains
+  an agent adoption until a long agentic quality diff.</p>
+</li>
+</ul>
+<h3 id="what-failed-class-config">What failed (class: config)</h3>
+<ul>
+<li><strong>The adoption from No. 013 again did not reach the live process.</strong> Before the <code>stock-0157</code>
+  measurement the live command line was complete (conv-cache and dflash2 present), but <code>STRATA_PF_WMMA</code>
+  was absent from environ, although <code>configs/agent-profile-env.json</code> and the install config already
+  contained it.</li>
+<li><strong>How to recognize it:</strong> the proof command against the live engine, e.g.
+    <code>pid=$(pgrep -x strata-host); tr '\0' '\n' &lt; /proc/$pid/environ | grep '^STRATA_PF'</code>
+    returns empty; meanwhile the engine log starts with the full correct command line.</li>
+<li><strong>What to do instead:</strong> fresh start with <code>strata launch --preset lan-open --yes --no-tui
+    --set STRATA_PF_WMMA=1</code>; after start, <strong>mandatory</strong> proof from environ, not from launch-JSON and
+    not from "Settings are saved".</li>
+</ul>
+<h3 id="what-failed-class-engine">What failed (class: engine)</h3>
+<ul>
+<li><strong><code>strata components install-file</code> cannot switch the engine after its own test start.</strong> The local
+  signed package 0.1.59 (<code>sha256 4bf321cb0c2d7ff15fe221f22a29aeb8371f24fa77a4425c920eb01a520babbc</code>)
+  unpacked, the signature passed, the 0.1.59 test start loaded the model in 59–67 s and waited for one
+  token. Then control 0.1.57 began waiting for "its own" test engine to stop:
+  <code>An engine is serving; waiting for it to stop before updating.</code> ×10, then
+  <code>strata: Strata's own launch is using the graphics card. Stop the model first
+  (</code>strata launch --stop<code>), then run</code>strata update<code>again. Nothing was changed.</code>
+  The GPU was already free (5 MiB), and <code>strata components engines</code> kept showing 0.1.57 in use.</li>
+<li><strong>How to recognize it:</strong> the sequence <code>Test-starting engine 0.1.59</code> → <code>has loaded the model;
+    waiting for it to answer one token</code> → repeated <code>An engine is serving; waiting for it to stop</code> →
+    RC 7; after RC GPU memory <code>5 MiB</code> and <code>strata launch --stop</code> answers
+    <code>Nothing from</code>strata launch<code>is running.</code></li>
+<li><strong>What to do instead:</strong> the stock <code>strata update --force --no-control --stop-model --start-again
+    --yes</code>. It passed: download from the feed, test start (loaded + one token), switch to 0.1.59,
+    previous engine kept for rollback.</li>
+</ul>
+<h3 id="what-failed-class-config_1">What failed (class: config)</h3>
+<ul>
+<li><strong><code>--start-again</code> after the update brought up the wrong profile.</strong> After the successful switch the
+  same port 8080 served engine 0.1.59, but the live command went through <code>serve.server --config
+  &lt;launch&gt;/iq3_xxs-256k.json</code>, the engine started line <code>launch-iq3_xxs-256k.engine.log</code> did not
+  contain conversation-cache flags, and environ had <code>STRATA_RUNTIME_PROFILE=launch-iq3_xxs-256k</code> and
+  no <code>STRATA_PF_WMMA</code>.</li>
+<li><strong>How to recognize it:</strong> <code>ps -eo pid,args | grep serve.server</code> — you see <code>--config
+    &lt;launch&gt;/iq3_xxs-256k.json</code>; the environ proof shows <code>launch-iq3_xxs-256k</code> instead of
+    <code>launch-lan-open</code>.</li>
+<li><strong>What to do instead:</strong> <code>strata launch --stop --preset iq3_xxs-256k --yes</code>, then start the needed
+    profile fresh: <code>ulimit -l 8192; strata launch --preset lan-open --yes --no-tui</code>.</li>
+</ul>
+<h3 id="what-failed-class-engineconfig">What failed (class: engine/config)</h3>
+<ul>
+<li><strong>After <code>start-again</code> the <code>PF_WMMA</code> key fell out of <code>lan-open.json</code>, although it had been written
+  earlier.</strong> A config check after the update showed env without <code>STRATA_PF_WMMA</code>; live environ also
+  without it. The first "0.1.59+PF" measurement would have been invalid, so the arm was not counted.</li>
+<li><strong>How to recognize it:</strong> the launch config env contains only the four sm_70 keys; the environ
+    proof does not show <code>STRATA_PF_WMMA</code>.</li>
+<li><strong>What to do instead:</strong> restart with <code>--set STRATA_PF_WMMA=1</code> (or edit env explicitly) and prove
+    from environ. After editing <code>lan-open.json</code> without <code>--set</code>, do not rely on migration-restart:
+    this is exactly RULES #9.</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed (class: harness)</h3>
+<ul>
+<li><strong>The proof check can catch itself and give a false "no PF".</strong> One of the readiness-loop checks took
+  a PID via <code>pgrep -f 'strata --serve'</code> inside a shell command that itself contained <code>strata --serve</code>
+  as a pattern; the checked PID's environ had no <code>STRATA_*</code> variables. This is not a missing toggle
+  but a grep self-trap.</li>
+<li><strong>How to recognize it:</strong> the selected PID belongs to <code>/bin/bash -c ... pgrep ...</code>, not to
+    <code>strata-host</code>.</li>
+<li><strong>What to do instead:</strong> <code>pgrep -x strata-host</code> or
+    <code>ps -eo pid,args | awk '/[s]trata --serve/ &amp;&amp; $2 !~ /bash/ {print $1}'</code>.</li>
+</ul>
+<h3 id="numbers-engine-timings-fresh-start-n4-warm-up-discarded">Numbers (engine timings, fresh start, n=4, warm-up discarded)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">case</th>
+<th style="text-align: right;">prompt tok</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">prefill med (min–max)</th>
+<th style="text-align: right;">decode med (min–max)</th>
+<th style="text-align: right;">draft acc.</th>
+<th style="text-align: right;">hit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.57 stock</td>
+<td style="text-align: right;">16K</td>
+<td style="text-align: right;">16,424</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1437.3 (1433.8–1491.5)</td>
+<td style="text-align: right;">83.2 (77.8–85.1)</td>
+<td style="text-align: right;">75.9%</td>
+<td style="text-align: right;">99.65%</td>
+</tr>
+<tr>
+<td>0.1.57 stock</td>
+<td style="text-align: right;">35K</td>
+<td style="text-align: right;">36,802</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1481.2 (1463.2–1490.2)</td>
+<td style="text-align: right;">79.3 (76.5–90.4)</td>
+<td style="text-align: right;">69.9%</td>
+<td style="text-align: right;">99.65%</td>
+</tr>
+<tr>
+<td>0.1.57 + PF</td>
+<td style="text-align: right;">16K</td>
+<td style="text-align: right;">16,424</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1559.8 (1529.6–1597.7)</td>
+<td style="text-align: right;">90.7 (85.6–91.7)</td>
+<td style="text-align: right;">81.5%</td>
+<td style="text-align: right;">99.65%</td>
+</tr>
+<tr>
+<td>0.1.57 + PF</td>
+<td style="text-align: right;">35K</td>
+<td style="text-align: right;">36,802</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1603.0 (1589.6–1635.1)</td>
+<td style="text-align: right;">77.8 (77.5–78.8)</td>
+<td style="text-align: right;">74.2%</td>
+<td style="text-align: right;">99.70%</td>
+</tr>
+<tr>
+<td>0.1.59 stock</td>
+<td style="text-align: right;">16K</td>
+<td style="text-align: right;">16,427</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1425.0 (1390.0–1428.7)</td>
+<td style="text-align: right;">77.6 (72.9–81.2)</td>
+<td style="text-align: right;">72.2%</td>
+<td style="text-align: right;">99.60%</td>
+</tr>
+<tr>
+<td>0.1.59 stock</td>
+<td style="text-align: right;">35K</td>
+<td style="text-align: right;">36,805</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1461.2 (1455.4–1464.4)</td>
+<td style="text-align: right;">83.7 (76.3–91.4)</td>
+<td style="text-align: right;">76.2%</td>
+<td style="text-align: right;">99.50%</td>
+</tr>
+<tr>
+<td>0.1.59 + PF</td>
+<td style="text-align: right;">16K</td>
+<td style="text-align: right;">16,428</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1544.8 (1529.6–1595.9)</td>
+<td style="text-align: right;">80.9 (76.6–86.5)</td>
+<td style="text-align: right;">77.1%</td>
+<td style="text-align: right;">99.55%</td>
+</tr>
+<tr>
+<td>0.1.59 + PF</td>
+<td style="text-align: right;">35K</td>
+<td style="text-align: right;">36,806</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1608.3 (1600.4–1617.5)</td>
+<td style="text-align: right;">78.3 (75.4–82.4)</td>
+<td style="text-align: right;">75.2%</td>
+<td style="text-align: right;">99.65%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-can-and-cannot-be-claimed">What can and cannot be claimed</h3>
+<ol>
+<li><strong>Can:</strong> <code>PF_WMMA</code> is a real prefill profit on V100 SXM2 in both engines: +7…+10% in eight paired
+   runs. This is not a one-off: the direction matched No. 012 and external PR #1.</li>
+<li><strong>Cannot (yet):</strong> claim that 0.1.59 sped up decode. Decode deltas across all arms move with
+   acceptance: PF arms gave +9.0% decode at 16K and −1.9% at 35K; 0.1.59 stock vs 0.1.57 stock —
+   −6.7% at 16K and +5.5% at 35K. Per RULES #5 this is an observation, not an anchor; an alternating
+   A/B with at least n=8 on decode is needed.</li>
+<li><strong>Can:</strong> engine 0.1.59 gives no speed gain on this anchor. Stock prefill 0.1.59 was 0.95% lower by
+   pair median (0/8 faster), PF arms between engines within ±1%. Take 0.1.59 only for fixes and the
+   signed chain, not for speed.</li>
+<li><strong>Can:</strong> the main practical danger is not performance but the delivery channel for env keys.
+   Launch-JSON, install-JSON and "Settings are saved" are not equal to the live engine; environ proof
+   is mandatory after every fresh start, migration and update.</li>
+</ol>
+<h3 id="links">Links</h3>
+<ul>
+<li><code>results/ab-pf-live-2026-11-09/README.md</code></li>
+<li><code>results/ab-pf-live-2026-11-09/arms.json</code></li>
+<li><code>results/ab-pf-live-2026-11-09/stock-0157-fresh.jsonl</code></li>
+<li><code>results/ab-pf-live-2026-11-09/pf-0157-fresh.jsonl</code></li>
+<li><code>results/ab-pf-live-2026-11-09/stock-0159-fresh.jsonl</code></li>
+<li><code>results/ab-pf-live-2026-11-09/pf-0159-fresh.jsonl</code></li>
+<li><code>results/ab-pf-live-2026-11-09/env_proof.txt</code></li>
+<li><code>results/ab-pf-live-2026-11-09/update_failures.txt</code></li>
+<li>external: PR #1 (entry No. 014, V100-PCIe + IQ3_S replication, still open)</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

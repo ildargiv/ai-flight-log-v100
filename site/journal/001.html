@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · &quot;the card came up: what kept it from working&quot;</title>
+<meta name="description" content="No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 cuda12 · &quot;the card came up: what kept it from working&quot; Conditions: V100 SXM2-32GB, 580.178.04-server, link Ge…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/001.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · &quot;the card came up: what kept it from working&quot;">
+<meta property="og:description" content="No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 cuda12 · &quot;the card came up: what kept it from working&quot; Conditions: V100 SXM2-32GB, 580.178.04-server, link Ge…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/001.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · &quot;the card came up: what kept it from working&quot;">
+<meta name="twitter:description" content="No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 cuda12 · &quot;the card came up: what kept it from working&quot; Conditions: V100 SXM2-32GB, 580.178.04-server, link Ge…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · \"the card came up: what kept it from working\"", "name": "No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · \"the card came up: what kept it from working\"", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/001.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/001.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 001", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/001.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-001-2026-11-05-engine-0156-0157-cuda12-the-card-came-up-what-kept-it-from-working">No. 001 · 2026-11-05 · engine 0.1.56 → 0.1.57 (cuda12) · "the card came up: what kept it from working"</h2>
+<p><strong>Conditions:</strong> V100 SXM2-32GB, <code>580.178.04-server</code>, link Gen3 ×16 (after the fix; it was ×1), 300 W
+limit, ECC 0 errors, 36–44 °C, display on the Cezanne iGPU, agent traffic during the numbers — yes
+(marked: the decode lines below are n=1 until the first repeat series, under observation).</p>
+<p><strong>Config:</strong> profile <code>launch-lan-open</code>, <code>user_args</code>: conv-cache 12 slots / 16 GiB, prompt-cache 12,
+session-save-reclaim; env: SM70_TABLE + FUSE_DECODE + ARGMAX_ROWS_SM70 + GR_NORM_FAST.</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Driver downgrade 595 → 580-server in one pass: DKMS built, Secure Boot already off — <code>modprobe</code>
+  worked first try. The sign that it is done: <code>nvidia-smi</code> sees the card, the log says
+  <code>NVRM: loading ... 580.178.04</code>.</li>
+<li>The ready-made cuda12 engine came from the <strong>feed</strong> (<code>strata update</code> picked 0.1.57 for sm_70
+  itself): signature + test-start, no CUDA toolkit at all. Sign: <code>strata components engines</code> → cuda12
+  "in use".</li>
+<li>Needle at 47K tokens: the first attempt ran out of budget (see below); the second named
+  <code>ZQ-7731-DELTA</code> verbatim in <strong>2 s</strong>, because 47,218/47,265 tokens came from a checkpoint. Sign
+  that the conversation cache works: <code>prompt ... = 47218 reused + 47 read</code>.</li>
+<li>First number run (engine timings, n=1, fresh nonce): prefill 998 → 1,535 → 1,633 tok/s
+  (1.7K/8.4K/25K tokens), decode 75.5–81.1. Matches the community V100 corridor 1127–1633 / 54–77.</li>
+</ul>
+<h3 id="what-failed">What failed</h3>
+<ul>
+<li><strong>driver</strong>: 595-open did not see Volta at all (<code>nvidia-smi</code>: couldn't communicate; <code>modinfo</code> of the
+  module has no sm_70 ID). How to recognize: <code>lspci</code> sees it, <code>/proc/driver/nvidia</code> does not.
+  Instead: ≤580 and NOT the <code>-open</code> variant (open module = Turing+).</li>
+<li><strong>hardware</strong>: the first seating of the SXM2 adapter gave <code>LnkSta Width x1 (downgraded)</code> — decode
+  47.5 instead of 75+. How to recognize: one line in <code>lspci -vv</code> BEFORE measuring. Instead: reseat;
+  after a "hot" reseat the card moved to another busid with no Xid — luck, not practice, do not repeat.</li>
+<li><strong>config</strong>: the <code>nvidia-power-limit</code> service from the 3060 era (<code>-pl 187</code>) REALLY capped the V100
+  to 187 W on a test restart. How to recognize: <code>nvidia-smi --query ... power.limit</code> right after any
+  service restart. Instead: rewrite to <code>-pm 1 -pl 300</code>.</li>
+<li><strong>operator</strong> (mine): <code>sudo -S</code> + here-document — the password was eaten from stdin by the heredoc,
+  the unit file was not written, and in the confusion the old service came up and capped the limit
+  (see above). Instead: edit through a temporary file + <code>sudo cp</code>.</li>
+<li><strong>operator</strong>: killed the wrong pid while stopping the model download — plus a minute; with <code>nohup</code>
+  the target process is not <code>$!</code>. Sign: <code>ps aux | grep setup.py</code> before kill.</li>
+<li><strong>harness</strong>: the first needle test with <code>max_tokens=60</code> — reasoning ate the budget, "found=False"
+  turned out to be a measurer artifact, not a memory failure. Sign: <code>finish_reason: length</code> with
+  empty content. Instead: ≥150 and check both content and reasoning_content.</li>
+<li><strong>engine/config</strong>: <code>setup.py --cuda 12</code> (a) does not see the installed components engine — it looks
+  in <code>engine-cuda12/</code> (fixed by a symlink), (b) started re-downloading the 47 GB model into another
+  folder (fixed by <code>--gguf-dir</code>), (c) GitHub releases of the cuda12 engine 404.</li>
+<li><strong>config</strong>: manual edits to <code>args</code> in the launch config are wiped by regeneration from the preset.
+  The only channel is <code>user_args</code> in the config / <code>extra</code> in the preset. Profile migration requires
+  <code>--allow-source-migration --if-source-sha256 &lt;candidate from --plan&gt;</code>.</li>
+<li><strong>operator</strong>: autostart (Hermes era, <code>strata-launch.desktop</code>) brought the server up in parallel with
+  my manual start — a port race, the engine got -15. How to recognize: two <code>run</code> processes,
+  <code>Address already in use</code>. Instead: one launch source (autostart) and check the port.</li>
+</ul>
+<h3 id="numbers-n1-until-the-repeat-series-engine-timings">Numbers (n=1 until the repeat series; engine timings)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">arm</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">reused</th>
+<th style="text-align: right;">prefill tok/s</th>
+<th style="text-align: right;">decode tok/s</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1,690</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">998</td>
+<td style="text-align: right;">81.1</td>
+<td>nonce, 400 gen</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8,412</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,535</td>
+<td style="text-align: right;">75.7</td>
+<td>nonce, 400 gen</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">25,368</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,633</td>
+<td style="text-align: right;">75.5</td>
+<td>nonce, 400 gen</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">47,223</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,619</td>
+<td style="text-align: right;">—</td>
+<td>needle arm</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">47,265</td>
+<td style="text-align: right;">47,218</td>
+<td style="text-align: right;">108 (tail)</td>
+<td style="text-align: right;">68.8</td>
+<td>dialogue continuation</td>
+</tr>
+</tbody>
+</table>
+<p>standard-v1 (12 sanity checks): passed the same evening — <strong>results in No. 002</strong> (complete, 21/21).</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>The card is alive and, by the first numbers, at the upper edge of the community corridor, with no
+unlock (Volta is full rate out of the box) and no prior. Unexplained, and what we work on next:
+hit rate 66–75% vs ~95% in the community; why decode at ×1 was exactly 47.5 (the "link bound" theory
+needs repeats).</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

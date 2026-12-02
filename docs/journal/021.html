@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (`6f0a1e6bca-dirty`) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM</title>
+<meta name="description" content="No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 6f0a1e6bca-dirty · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/021.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (`6f0a1e6bca-dirty`) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM">
+<meta property="og:description" content="No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 6f0a1e6bca-dirty · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/021.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (`6f0a1e6bca-dirty`) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM">
+<meta name="twitter:description" content="No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 6f0a1e6bca-dirty · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (`6f0a1e6bca-dirty`) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM", "name": "No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (`6f0a1e6bca-dirty`) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/021.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/021.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 021", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/021.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-021-2026-11-28-engine-lapillibasalt-v060-v1001-6f0a1e6bca-dirty-inkling-2-mini-nvfp4-dq8-on-1v100-sxm2-decode-121216102-toks-prefill-to-512k-without-oom">No. 021 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (<code>6f0a1e6bca-dirty</code>) · Inkling 2 Mini NVFP4 DQ8 on 1×V100 SXM2: decode 121/216/102 tok/s, prefill to 512k without OOM</h2>
+<p>Search axes:
+Card: <strong>Tesla V100-SXM2-32GB (10de:1db5), 1 GPU</strong> | VRAM: <strong>32 GB</strong> | RAM: <strong>125 GiB (Xeon E5-2673 v3, 24 cores)</strong>
+Model: <strong>Inkling-2-Mini-NVFP4-DQ8.basalt, 19 GiB</strong> | Context: <strong>65536 (server; bench 63265), 505469 (deep prefill)</strong> | KV: <strong>fp16, spec=8</strong>
+Result: <strong>decode 121/216/102 tok/s (conv/struct/prose), prefill 1427→467 tok/s from 16k to 512k, 512k without OOM on 1×V100</strong></p>
+<p>This does not replace the anchor (RULES #4): a different model/quant/engine (Inkling NVFP4 DQ8 on
+Lapilli/Basalt), not Qwen3.8-Flash-Next IQ3_XXS on Strata 0.1.x. The numbers are comparable only with
+the Inkling/Basalt README and our own repeat runs.</p>
+<p>See <code>WORKING.md</code>, section "Lapilli/Basalt v0.6.0-v100.1 on V100 SXM2 32 GB"; build traps —
+<code>DEAD-ENDS.md</code>, section "Lapilli/Basalt on Volta".</p>
+<h3 id="what-this-is">What this is</h3>
+<p>Host <code>omarchy</code> (the same as in No. 020): Xeon E5-2673 v3, 24 threads, 125 GiB RAM, driver <code>580.178.04</code>,
+<code>nvcc 12.9.86</code>, gcc-14, CMake/Ninja. <code>/home</code> has ~42 GiB free after placing the model.</p>
+<p>Model: <code>Inkling-2-Mini-NVFP4-DQ8.basalt</code> from <code>jesdga/Inkling-2-Mini-Basalt@3d27b47c</code>, SHA256
+<code>f7b4e5f8e17681c4735a7dfc51ffd8e805c44184fad4e1778b13187d79dc3787</code>. Engine: <code>Lapilli/Basalt
+v0.6.0-v100.1</code>, commit <code>6f0a1e6bca-dirty</code>, build <code>build70-v06</code>, CUDA 12.9, gcc-14, sm_70,
+<code>BASALT_MODELS=qwen4exp;inkling2</code>. In <code>results.json</code> the engine reports <code>engine_version 0.5.6</code> — that
+is the internal kernel version; the build tag is <code>v0.6.0-v100.1</code> (two different numbers, not a
+discrepancy).</p>
+<p>Building on V100 required a local <code>CMakeLists.txt</code> patch: on CUDA 12.8+ <code>basalt_arch_120a</code> compiled
+Qwen/Jina kernels only for <code>sm_120a</code>; for <code>CMAKE_CUDA_ARCHITECTURES=70</code> Volta-compatible headers were
+enabled (<code>CUDA_ARCHITECTURES=70</code>), otherwise window-gemm failed with <code>no kernel image is available for
+execution on the device</code>. The patch is kept in the Lapilli repository as a local change, backup
+<code>CMakeLists.txt.pre-sm70-fix</code>.</p>
+<h3 id="run-config">Run config</h3>
+<p>Base run:</p>
+<pre><code class="language-bash">basalt-bench --model /home/omarchy/build/lapilli-v100/models/Inkling-2-Mini-NVFP4-DQ8.basalt \
+  --engine bin/basalt --fixtures data/bench/inkling2 \
+  -t conv,struct,prose -p 16384,32768,65536 \
+  -r 4 --depth-decode 64 --seed 1 --logs /home/omarchy/inkling-bench-logs \
+  --kv fp16 --vram-reserve-mib 700 --gpu 0 -o json
+</code></pre>
+<p>Deep prefill:</p>
+<pre><code class="language-bash">basalt-bench --model /home/omarchy/build/lapilli-v100/models/Inkling-2-Mini-NVFP4-DQ8.basalt \
+  --engine bin/basalt --fixtures data/bench/inkling2 \
+  -p 131072,262144,524288 \
+  -r 2 --depth-decode 64 --seed 1 --logs /home/omarchy/inkling-deep-logs \
+  --kv fp16 --vram-reserve-mib 700 --gpu 0 -o json
+</code></pre>
+<p>Base run: <code>max-context 63265</code>, <code>expert_cache_mib=15066</code>, all experts in VRAM
+(<code>main/128/15066,peer/0/0,ram/0/0,file/0/0</code>). Deep run: <code>max-context 505469</code>, part of the expert cache
+evicted to RAM (<code>main/72/8006,ram/56/7059</code>, <code>ram_experts_mib=7059</code>).</p>
+<h3 id="observations">Observations</h3>
+<ul>
+<li><strong>Decode matched the README.</strong> conv 121.19 tok/s (README 121), struct 215.72 tok/s (README 214),
+  prose 101.63 tok/s. Draft acceptance: conv 67.54% / len 1.59, struct 97.74% / 5.48, prose 50.98% / 1.22.</li>
+<li><strong>Prefill is ~7–9% below the README at 16k/32k.</strong> 1427 tok/s @16k (README 1567), 1352 @32k (README
+  1459), 1218 @64k. Different hardware/driver/machine state; treated as an observation, not a regression.</li>
+<li><strong>512k prefill works on 1×V100 32GB.</strong> 131072: 1019 tok/s; 262144: 680 tok/s; 524288: 467 tok/s
+  (mean, n=2). Decode after prefill: 57.7–61.7 / 44.6–48.4 / 26.3–25.7 tok/s. No OOM; at 512k the GPU
+  is ~31.7 GiB, experts partly in RAM.</li>
+<li><strong>Server/API checked.</strong> <code>/health</code> loaded=true, <code>/v1/models</code> returns <code>Inkling-2-Mini</code> ctx=65536, chat
+  completion answers, a tool call (<code>get_weather</code>, Paris) returns <code>finish_reason=tool_calls</code>. The server
+  was started with <code>--host 0.0.0.0</code> for Tailscale access.</li>
+</ul>
+<h3 id="observations-class-measurement">Observations (class: measurement)</h3>
+<ul>
+<li><strong>Deep run is n=2, base run is n=4.</strong> For 512k that is a time/load compromise; stddev is small
+  (0.88 tok/s at 512k prefill), but a stricter comparison needs a larger n.</li>
+<li>Fact: the commands with <code>-r 4</code> (base) and <code>-r 2</code> (deep).</li>
+<li>What to do: when comparing with other builds, repeat with the same n/seed/fixtures.</li>
+<li><strong>Decode after prefill is taken from the progress log, not from a separate summary field.</strong>
+  <code>basalt-bench</code> prints <code>then 64 tokens written at X tok/s</code>, but the summary JSON does not aggregate
+  these as a separate metric.</li>
+<li>Fact: the lines in <code>inkling-bench-progress.log</code> and <code>inkling-deep-progress.log</code>.</li>
+<li>What to do: in automation, parse progress/result records or add an explicit export.</li>
+</ul>
+<h3 id="observations-class-build">Observations (class: build)</h3>
+<ul>
+<li><strong>Local CMake patch for sm_70.</strong> Without it window-gemm failed on V100 with <code>no kernel image is
+  available for execution on the device</code>.</li>
+<li>Fact: patch of <code>basalt_arch_120a</code> / Volta-compatible kernel headers, backup
+    <code>CMakeLists.txt.pre-sm70-fix</code>, <code>build70-v06</code> rebuilt successfully.</li>
+<li>What to do: turn it into a separate upstream/fork flag or a documented patch for V100 + CUDA 12.8+.</li>
+</ul>
+<h3 id="numbers-engine-timings-basalt-bench-6f0a1e6bca-dirty-v100-sxm2-32gb">Numbers (engine timings, basalt-bench, 6f0a1e6bca-dirty, V100 SXM2 32GB)</h3>
+<table>
+<thead>
+<tr>
+<th>test</th>
+<th style="text-align: right;">mean tok/s</th>
+<th style="text-align: right;">stddev</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">accept %</th>
+<th style="text-align: right;">draft len</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp16384</td>
+<td style="text-align: right;">1427.07</td>
+<td style="text-align: right;">8.71</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pp32768</td>
+<td style="text-align: right;">1351.77</td>
+<td style="text-align: right;">6.80</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pp65536</td>
+<td style="text-align: right;">1218.03</td>
+<td style="text-align: right;">3.28</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pp131072</td>
+<td style="text-align: right;">1019.12</td>
+<td style="text-align: right;">15.39</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pp262144</td>
+<td style="text-align: right;">679.63</td>
+<td style="text-align: right;">1.90</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>pp524288</td>
+<td style="text-align: right;">466.85</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>tg conv</td>
+<td style="text-align: right;">121.19</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">67.54</td>
+<td style="text-align: right;">1.59</td>
+</tr>
+<tr>
+<td>tg struct</td>
+<td style="text-align: right;">215.72</td>
+<td style="text-align: right;">3.58</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">97.74</td>
+<td style="text-align: right;">5.48</td>
+</tr>
+<tr>
+<td>tg prose</td>
+<td style="text-align: right;">101.63</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">50.98</td>
+<td style="text-align: right;">1.22</td>
+</tr>
+</tbody>
+</table>
+<h3 id="conclusions">Conclusions</h3>
+<p>Inkling 2 Mini NVFP4 DQ8 on Lapilli v0.6.0-v100.1 is confirmed on 1×V100 SXM2: decode matches the
+README, prefill is slightly below it, and long context up to 512k really works with a speed penalty
+but without OOM. For OpenCode the provider <code>omarchy-inkling-basalt/inkling-2-mini-nvfp4</code> is wired
+through the Tailscale endpoint <code>100.110.204.3:8080/v1</code>.</p>
+<p>Raw: <code>results/2026-11-28-v100-sxm2-inkling2-mini-nvfp4-dq8/</code> (<code>inkling-full.json</code>, <code>inkling-deep.json</code>,
+run/progress/serve logs).</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

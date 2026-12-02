@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed</title>
+<meta name="description" content="No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDNRECWARP=2: VERIFIED run — no effect +0.3%, line closed Method after analyzing the env mechanics — see resu…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/011.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed">
+<meta property="og:description" content="No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDNRECWARP=2: VERIFIED run — no effect +0.3%, line closed Method after analyzing the env mechanics — see resu…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/011.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed">
+<meta name="twitter:description" content="No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDNRECWARP=2: VERIFIED run — no effect +0.3%, line closed Method after analyzing the env mechanics — see resu…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed", "name": "No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/011.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/011.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 011", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/011.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-011-2026-11-05-engine-0157-cuda12-gdn_rec_warp2-verified-run-no-effect-03-line-closed">No. 011 · 2026-11-05 · engine 0.1.57-cuda12 · GDN_REC_WARP=2: VERIFIED run — no effect (+0.3%), line closed</h2>
+<p><strong>Method</strong> (after analyzing the env mechanics — see <code>results/ab-gdn-2026-11-05/env_proof_mechanics.txt</code>):
+direct engine launch with <code>STRATA_GDN_REC_WARP=2</code> exported, proof from
+<code>/proc/&lt;pid strata-host&gt;/environ</code> BEFORE measurements (the key confirmed in the live engine; the false
+ABSENT results of earlier attempts were caused by (a) a key name without a prefix in the config and
+(b) a false pid — the engine is called <code>strata-host</code>); 4 fresh 35K arms (warm-up discarded,
+<code>reused==0</code> everywhere), median vs a verified stock control pair2
+(<code>env_proof[baseline]: GDN=absent</code>, n=4).</p>
+<h3 id="numbers-prefill-toks">Numbers (prefill tok/s)</h3>
+<table>
+<thead>
+<tr>
+<th>rep</th>
+<th style="text-align: right;">GDN ON (verified)</th>
+<th style="text-align: right;">stock (pair2 baseline)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1678.9</td>
+<td style="text-align: right;">1677.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1581.6</td>
+<td style="text-align: right;">1567.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">1536.9</td>
+<td style="text-align: right;">1542.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">1526.1</td>
+<td style="text-align: right;">1533.8</td>
+</tr>
+<tr>
+<td>median</td>
+<td style="text-align: right;"><strong>1559.3</strong></td>
+<td style="text-align: right;"><strong>1554.7</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Decode: 70.5–85.7 vs 68.8–72.9 — overlapping spreads with the same warm-up pattern by repeat number;
+not a conclusion.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p><strong>On overall 35K prefill the toggle gives nothing (+0.3% ≪ noise).</strong> The claimed +6–9% is a
+sub-path measurement of recurrence (the DeltaNet chain); its share of a 35K prompt is such that the
+total effect drowns in noise. GDN_REC_WARP stays off (and it is not bit-exact). We do not test
+<code>PF_WMMA2</code> at all — it is for IQ2_S/IQ4_NL, ours is IQ3_XXS.</p>
+<h3 id="what-failed-along-the-way-already-documented-in-the-mechanics-note">What failed (along the way, already documented in the mechanics note)</h3>
+<ul>
+<li>two false "ABSENT" results in a row before the truth was found: the wrong process name (<code>strata</code> vs
+  <code>strata-host</code>) and my own grep pattern in the wrapper cmdline. Lesson in RULES style: prove an env
+  flag with <code>pgrep -x strata-host</code>, BEFORE any numbers; "the switch was not applied" ≠ "there is no
+  effect".</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

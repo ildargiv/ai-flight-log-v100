@@ -26,28 +26,5 @@ release, experiments as separate entries, corrections only as new entries. If yo
 desktop, or you're deciding whether Volta's security-support tail (to ~2028) is worth riding,
 watch the releases — each one is an entry.
 
-Repo: **https://github.com/ildargiv/ai-flight-log-v100** · Needle sweep 32k/128k × depths 10/50/90: **6/6 found** (entry №003;
+Repo: **https://github.com/ildargiv/ai-flight-log-v100** · Needle sweep 32k/128k × depths 10/50/90: **6/6 found** (entry No. 003;
 the depth-90 arm turned out prefix-reused, so only fresh-read arms feed the anchor line).
-
----
-
-# Пост на русском (Habr/4pda/телеграм-каналы)
-
-**Tesla V100 32GB ещё жив: полный прогон Strata standard-v1 и честный бортовой журнал**
-
-V100-SXM2-32GB в десктопе на 5600G (Ubuntu 22.04, драйвер 580.178.04-server — последняя ветка,
-знающая Volta), движок cuda12 из подписного фида Strata. Результат протокола (n=3, idle): prefill
-**1280** ток/с на 4K и **1584** на 16K, decode **72–91**, TTFT 0.7–10.4 с, sanity 12/12, ноль
-фейлов. Продолжение диалога на 47K токенов дочитало **47 из 47265** — кэш разговоров работает как
-в документации. Разблокировки не нужно: Volta считает tensor полной скоростью из коробки.
-
-Главное в репозитории — не таблицы, а журнал: каждая неудача — датированная запись того же ранга,
-что и успех, с признаком и обходом. По дороге мы съели: драйвер 595, который в принципе не видит
-Volta; cuda12-движок, отсутствующий на GitHub-релизах (лежит в фиде); setup, пересылающий 47 ГБ
-модели; сервис-наследие от прошлой карты, обрезавший V100 до 187 Вт; посадку адаптера с линком
-×1, тихо укусившую 35% декода — и собственные операторские ошибки без купюр.
-
-Правила: append-only (исправления — новые записи), якорная линия замеряется на каждый стабильный
-релиз движка. Подписывайтесь на Releases — каждый выпуск = запись. Если у вас V100 в ящике или вы
-думаете, стоит ли оседлать хвост поддержки Volta (security-обновления до ~2028) —
-**https://github.com/ildargiv/ai-flight-log-v100**, иглы 26.5K/106K/200.8K — 9/9 (№003–№004).

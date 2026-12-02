@@ -55,7 +55,7 @@ at least **3 runs per arm** (4 preferred for decode — RULES #5). Record:
   not a conclusion (RULES #5). A difference of <3 tok/s is "within noise".
 - Do not call a prefill arm "cold" if the engine has already answered requests:
   report reused tokens explicitly.
-- Do not place a journal entry before the raw result files exist (RULES #9 / №008-И).
+- Do not place a journal entry before the raw result files exist (RULES #9 / No. 008-i).
 - Do not publish home paths, IP addresses, keys or private prompts: redact them.
 
 ## 4. Where to send results
@@ -64,21 +64,5 @@ Open a pull request to [`ildargiv/ai-flight-log-v100`](https://github.com/ildarg
 with a `results/` folder, a `journal/entries/NNN.md` entry and one line in
 `journal/feed.jsonl`. If a PR is not possible, open a GitHub issue with the same raw files.
 A failure is a first-class entry: give its class
-(`железо` / `драйвер` / `движок` / `конфиг` / `оператор` / `харнес`), the symptom
+(`hardware` / `driver` / `engine` / `config` / `operator` / `harness`), the symptom
 ("how to recognise it") and the workaround ("what to do instead").
-
----
-
-# Правила тестирования (RU)
-
-Измеряйте ту же модель одинаково, чтобы цифры разных машин можно было сравнивать.
-Это экспериментальная ветка (DeepSeek-V4.1-Flash, ISTA-DAS IQ2_XXS 2.00 bpw, пак `maya-ds4`),
-она не двигает якорную линию Qwen IQ3_XXS/262K (RULES #4).
-
-Рукавы: свежие промпты ~1k/4k/16k/32k/64k/128k токенов, кап генерации 256,
-минимум 3 прогона на рукав (для decode лучше 4). Скорость prefill/decode — из
-`timings` движка, TTFT — клиентскими часами, `reused` на свежих рукавах обязан быть 0.
-Уникальный nonce в каждом промпте, thinking выключен, greedy, ноль лишней нагрузки на GPU.
-Сырьё: `results.json` + выдержка лога + конфиг + скрипт. Результат — PR с записью
-журнала и строкой в `journal/feed.jsonl`; неудача оформляется наравне с успехом
-(класс, признак, обход). Цифры публикуются только после появления сырых файлов.

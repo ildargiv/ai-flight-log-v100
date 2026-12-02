@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model&#x27;s first context line</title>
+<meta name="description" content="No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 build 712fec6b4, sm70 · DeepSeek-V4.1-Flash IQ2XXS: the model&#x27;s first context line Conditions: the fleet&#x27;…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/018.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model&#x27;s first context line">
+<meta property="og:description" content="No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 build 712fec6b4, sm70 · DeepSeek-V4.1-Flash IQ2XXS: the model&#x27;s first context line Conditions: the fleet&#x27;…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/018.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model&#x27;s first context line">
+<meta name="twitter:description" content="No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 build 712fec6b4, sm70 · DeepSeek-V4.1-Flash IQ2XXS: the model&#x27;s first context line Conditions: the fleet&#x27;…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model's first context line", "name": "No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model's first context line", "datePublished": "2026-11-20", "dateModified": "2026-11-20", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/018.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/018.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 018", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/018.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-018-2026-11-20-engine-strata-dsv41-0159-build-712fec6b4-sm_70-deepseek-v41-flash-iq2_xxs-the-models-first-context-line">No. 018 · 2026-11-20 · engine strata-dsv41 0.1.59 (build 712fec6b4, sm_70) · DeepSeek-V4.1-Flash IQ2_XXS: the model's first context line</h2>
+<p><strong>Conditions:</strong> <strong>the fleet's second host</strong> — Tesla V100-SXM2-32GB, driver 580.178.04, 300 W limit,
+50–58 °C; Xeon E5-2673 v3 (24 vCPU), 125 GB RAM, Omarchy kernel 7.2.15; NVMe <code>/mnt/nvme</code> under the
+pack/Engram; no agent traffic on the card during the measurements. Server idle, one engine session.</p>
+<p><strong>Config:</strong> <code>strata-dsv41 0.1.59 build 712fec6b4</code>, source build for <code>sm_70</code> (CUDA 12.9.1), pack
+<code>maya-ds4</code>, DeepSeek-V4.1-Flash <strong>ISTA-DAS IQ2_XXS (2.00 bpw)</strong>, <code>deepseek-v4.1-flash-iq2xxs</code>,
+<code>--max-context 260000 --cpu-threads 16 --dspark auto --eos 1</code>. Full config (with anonymized paths) —
+<code>results/2026-11-20-v100-sxm2-dsv41-context/run-config.json</code>.</p>
+<p><strong>This is not the anchor.</strong> Different model/quant and a different host (Xeon, not Ryzen 5600G). The
+Qwen3.8-Flash-Next IQ3_XXS/262K/<code>--kv int8</code> anchor line does not move (RULES #4).</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>Sweep 1k/4k/16k/32k/64k/128k, <strong>4 runs per arm</strong>, 256-token cap, fresh nonce prompts (<code>reused = 0</code>
+  in every request), thinking off, greedy. Raw —
+  <code>results/2026-11-20-v100-sxm2-dsv41-context/results.json</code>, script — <code>ctx_sweep.py</code>, engine log
+  excerpt — <code>engine-log-excerpt.txt</code>.</li>
+<li>prefill (medians): <strong>160 → 270 → 468 → 493 → 584 → 627 tok/s</strong> at 1K/4K/16K/32K/64K/128K. The curve
+  rises with length and has no cliff at 128K.</li>
+<li>decode (medians): <strong>12.1 / 13.2 / 11.6 / 11.4 / 11.6 / 10.4 tok/s</strong>. The spread at 1K (10.9–13.7) is
+  drafting noise; arms ≥16K are steadier.</li>
+<li>CPU lane (share of experts on the CPU lane) falls as the prompt grows: <strong>3.6 → 3.3 → 2.5 → 1.7 →
+  1.1 → 0.65%</strong> — a long prompt amortizes expert loading better.</li>
+<li>All 24 requests completed without errors, OOM or paging; 128K fit in the 260K context.</li>
+</ul>
+<h3 id="what-failed">What failed</h3>
+<ul>
+<li><strong>harness</strong>: the first version of the script made separate length-probe requests and hit the
+  120-second limit of the local SSH command; how to recognize: a local <code>Command timed out</code> while the
+  remote <code>python3</code> kept running. Instead: length by calibration (15.33 tok/word) + background <code>nohup</code>
+  with a log, fetch the final after <code>summary</code> appears in the JSON. It did not affect the numbers — the
+  probe requests were not included in the summary.</li>
+</ul>
+<h3 id="numbers-engine-timings-median-minmax-n4">Numbers (engine timings, median (min–max), n=4)</h3>
+<table>
+<thead>
+<tr>
+<th>arm</th>
+<th style="text-align: right;">prompt t</th>
+<th style="text-align: right;">reused</th>
+<th>prefill tok/s</th>
+<th>decode tok/s</th>
+<th>TTFT s</th>
+<th>CPU lane %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1K</td>
+<td style="text-align: right;">1,024</td>
+<td style="text-align: right;">0</td>
+<td>160.2 (160.2–160.7)</td>
+<td>12.1 (10.9–13.7)</td>
+<td>6.4</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>4K</td>
+<td style="text-align: right;">4,079</td>
+<td style="text-align: right;">0</td>
+<td>270.3 (269.6–272.3)</td>
+<td>13.2 (12.8–13.5)</td>
+<td>15.1</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>16K</td>
+<td style="text-align: right;">16,385</td>
+<td style="text-align: right;">0</td>
+<td>468.4 (466.9–470.4)</td>
+<td>11.6 (11.3–12.8)</td>
+<td>35.0</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>32K</td>
+<td style="text-align: right;">32,754</td>
+<td style="text-align: right;">0</td>
+<td>492.9 (484.3–496.8)</td>
+<td>11.4 (10.6–12.5)</td>
+<td>66.5</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>64K</td>
+<td style="text-align: right;">65,520</td>
+<td style="text-align: right;">0</td>
+<td>584.1 (582.8–584.3)</td>
+<td>11.6 (8.7–11.9)</td>
+<td>112.3</td>
+<td>1.1</td>
+</tr>
+<tr>
+<td>128K</td>
+<td style="text-align: right;">131,055</td>
+<td style="text-align: right;">0</td>
+<td>626.7 (624.5–627.6)</td>
+<td>10.4 (9.9–11.1)</td>
+<td>209.4</td>
+<td>0.65</td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison-before-and-after-moving-to-nvme-observation-not-an-ab">Comparison: before and after moving to NVMe (observation, not an A/B)</h3>
+<p>Before the move (13:xx, same host/engine, 16 threads + dspark auto, but context 32K/260K in different
+sessions) the log kept single fresh runs: <strong>2,014 t — 140.5 tok/s</strong>, <strong>21,695 t — 422.4 tok/s</strong>,
+<strong>36,245 t — 425.6 tok/s</strong> prefill; decode 12.18 tok/s at 2K (1,650 generated tokens). After the move
+(21:xx, NVMe) the same range gives <strong>1,024 t — 160.2</strong>, <strong>16,385 t — 468.4</strong>, <strong>32,754 t — 492.9</strong>
+tok/s; decode 11–13 tok/s.</p>
+<ul>
+<li>The prefill difference is ~+11…+16% in favor of the NVMe session, but this is <strong>not a controlled
+  A/B</strong>: n=1 vs n=4, different prompt texts, different generation lengths and different engine
+  sessions (fresh restart at 21:02). Per RULES #5 this is an observation, not a conclusion.</li>
+<li>decode <strong>within noise</strong> (~12 vs 11–13 tok/s, difference &lt;3 tok/s).</li>
+<li>More important: only the <strong>substrate</strong> under Engram/dspark/mmproj/pack changed (SATA SSD → NVMe);
+  the 4 GGUF shards themselves stayed on SATA. NVMe looks positive for long-prompt prefill, but
+  separating the effects needs a paired A/B with the same nonce text.</li>
+</ul>
+<h3 id="conclusion">Conclusion</h3>
+<p>The first measurable line for DeepSeek-V4.1-Flash on Volta: prefill up to ~630 tok/s, decode ~12 tok/s
+on this machine with <code>--cpu-threads 16 --dspark auto</code> (the drafter did not engage in autoregime). The
+numbers are <strong>not transferable</strong> for comparison with the anchor: different quant 2.00 bpw, different
+host, different model architecture. Next — a repeat on a second card and/or with draft enabled, under
+the same <code>TESTING_RULES.md</code> rules. Unexplained: why prefill grows from 160 (1K) to ~480 (32K) —
+probably amortization of expert loading/context settings, but there is no isolated measurement.</p>
+<p>Links: <code>results/2026-11-20-v100-sxm2-dsv41-context/</code> (<code>results.json</code>, <code>ctx_sweep.py</code>,
+<code>engine-log-excerpt.txt</code>, <code>run-config.json</code>), <code>TESTING_RULES.md</code>, <code>outreach/call-for-testers.md</code>.</p>
+<p>Note on raw data: the final <code>results.json</code> could not be downloaded from the server — SSH dropped right
+after the sweep. The file was reconstructed locally from the engine's full stdout (24 run lines + the
+printed summary); each line is a real request. The log excerpt was taken from <code>strata-maya-ds4.log</code>
+directly.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

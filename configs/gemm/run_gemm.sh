@@ -1,16 +1,16 @@
 #!/bin/bash
-# №008 runner: tensor-rate proof on Volta. Requires: CUDA 12 toolkit installed,
+# No. 008 runner: tensor-rate proof on Volta. Requires: CUDA 12 toolkit installed,
 # Strata server STOPPED (card must be otherwise idle). Fleet rule: clocks/power sampled
 # during each run; three repetitions; server never running alongside.
 set -e
 D=$(dirname "$0")
-LOG=${GEMM_LOG:-~/Документы/Проект\ по\ умолчанию/ai-flight-log-v100/results/gemm}
+LOG=${GEMM_LOG:-~/ai-flight-log-v100/results/gemm}
 LOG=$(eval echo "$LOG")
 mkdir -p "$LOG"
 
 # safety: refuse to start if an engine is alive
 if ps -eo cmd | grep -q '[c]omponents/engine/0.1.57.*--serve'; then
-  echo "СТРАТЕГИЯ: движок жив — остановить профиль перед замером"; exit 1
+  echo "STOP: engine is alive - stop the profile before measuring"; exit 1
 fi
 
 ~/.local/share/strata/terminal/current/python/bin/python3 -m pip --version >/dev/null 2>&1 || true

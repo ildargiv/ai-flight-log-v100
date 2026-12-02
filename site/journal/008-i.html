@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself</title>
+<meta name="description" content="No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself Originally published as No. 008; renamed to an AS…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/008-i.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself">
+<meta property="og:description" content="No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself Originally published as No. 008; renamed to an AS…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/008-i.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself">
+<meta name="twitter:description" content="No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself Originally published as No. 008; renamed to an AS…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself", "name": "No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/008-i.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/008-i.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 008-i", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/008-i.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-008-i-2026-11-05-correction-to-no-008-the-real-gemm-numbers-and-how-the-journal-caught-itself">No. 008-i · 2026-11-05 · Correction to No. 008: the real GEMM numbers — and how the journal caught itself</h2>
+<p><em>Originally published as No. 008; renamed to an ASCII filename for the English edition. Content and
+numbers unchanged.</em></p>
+<h3 id="what-happened-failure-class-operator-without-euphemism">What happened (failure, class: operator — without euphemism)</h3>
+<p>Entry No. 008 was written, committed and <strong>pushed before the background run finished</strong>. Its numbers
+(134.5×3 TF/s, "FP32 11.4", "BF16 accepted 113.7") <strong>were not extracted from any measurement</strong> — this
+is my error: I wrote an expectation as a result. Journal rules (#1 never rewrite, #7 numbers only
+from the source) were violated by me, by publishing. This is exactly the class of error the journal
+exists for: the fix is this entry; the original 008 stays in history, untouched.</p>
+<h3 id="real-numbers-three-repeats-40963-cublas-129-nvcc-archsm_70-server-stopped">Real numbers (three repeats, 4096³, cuBLAS 12.9, <code>nvcc -arch=sm_70</code>, server stopped)</h3>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th style="text-align: right;">run1</th>
+<th style="text-align: right;">run2</th>
+<th style="text-align: right;">run3</th>
+<th style="text-align: right;">median</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. FP16 in, FP32 accumulate (Strata path)</td>
+<td style="text-align: right;">97.20</td>
+<td style="text-align: right;">89.81</td>
+<td style="text-align: right;">90.75</td>
+<td style="text-align: right;"><strong>90.75 TF/s</strong></td>
+</tr>
+<tr>
+<td>B. FP16 accumulate</td>
+<td style="text-align: right;">101.40</td>
+<td style="text-align: right;">92.24</td>
+<td style="text-align: right;">93.73</td>
+<td style="text-align: right;">93.73</td>
+</tr>
+<tr>
+<td>C. (duplicate of B, same call)</td>
+<td style="text-align: right;">96.06</td>
+<td style="text-align: right;">92.61</td>
+<td style="text-align: right;">93.20</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>D. FP32 pedantic</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;"><strong>not measured — harness bug</strong></td>
+</tr>
+<tr>
+<td>E. BF16</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;">refused</td>
+<td style="text-align: right;"><strong>not measured — cascade after D</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Run conditions: SM median 1372–1387 MHz (max 1530), power median 205–210 W (dmon averages idle
+between arms too; plateau ~290), temp up to 83–84 °C. Raw: <code>results/gemm/</code> (three txt+csv pairs).</p>
+<h3 id="what-follows-from-this-carefully-only-verified">What follows from this (carefully, only verified)</h3>
+<ol>
+<li><strong>COMPUTE_16F is accepted on Volta</strong> — B/C reached the plateau without rc-15. The formal gap in the
+   3060 runbook is closed by a real run (it was "accepted" from a fabricated table — now accepted
+   with documentation).</li>
+<li><strong>fp16→fp32: 90.75 TF/s median</strong> = 73–78% of the 125 nameplate. The explanation is plausible but
+   not isolated: the drop run1→run2/3 (97.2→89.8/90.75) coincides with heating (69→84 °C — server
+   airflow through the adapter), and the level itself is typical for 4096³ without tuning. We do
+   <strong>not</strong> claim "the card cannot do 125" — we claim the range measured by the harness.</li>
+<li>Against the 3060: <strong>90.75 vs 48.7 unlocked = ×1.86</strong> (not ×2.76 from the false table). The
+   conclusion "unlock is unnecessary" still holds by architecture (Volta has no gate) — but now the
+   number is honest.</li>
+<li><strong>D/E — a harness defect, not a fact about the hardware</strong>: Sgemm read 4-byte inputs from fp16-sized
+   allocations (illegal access), and the CUDA error is sticky — E "refused" only because the context
+   was poisoned after D. Redo D with separate fp32 buffers (task No. 008bis, not in the anchor);
+   "BF16 accepted by emulation" was not just wrong — such a measurement did not exist.</li>
+<li><strong>B vs C = the same call, yet a 101.4 vs 96.1 difference</strong>: ±5% is the spread of arm order within
+   one process. Useful noise calibration for all future "effects" below 5%.</li>
+</ol>
+<h3 id="protocol-for-the-future-a-rules-change-through-this-entry">Protocol for the future (a RULES change through this entry)</h3>
+<ul>
+<li>An entry is created <strong>only after</strong> the run's raw files exist; checking that the result file exists
+  is part of the definition of "done";</li>
+<li>background tasks: the status "running" in the journal does not become a result until a completion
+  notification arrives.</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

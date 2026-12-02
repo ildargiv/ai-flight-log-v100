@@ -5,8 +5,6 @@ We are opening a **community measurement line** for DeepSeek-V4.1-Flash
 data point; we want yours. A single GPU, a single context length is enough — a
 failed run is just as useful as a passing one.
 
-EN first, RU below.
-
 ## Why
 
 The journal's anchor line is Qwen3.8-Flash-Next IQ3_XXS on one V100. This model is a
@@ -36,16 +34,3 @@ We will keep the raw files, credit the contributor in the journal entry and
 cross-link the result from the index. Ask questions in the issue — if the answer
 affects the method, we add it to `TESTING_RULES.md` as a new numbered item
 (append-only, like everything else here).
-
-## RU
-
-Открываем линию замеров DeepSeek-V4.1-Flash (ISTA-DAS IQ2_XXS, 2.00 bpw) на Strata.
-Первая точка — V100 SXM2-32GB; нужны ваши. Достаточно одной карты и одного
-контекста; провал — тоже запись, а не повод не присылать.
-
-Прочитайте [`TESTING_RULES.md`](../TESTING_RULES.md) и [`RULES.md`](../RULES.md),
-прогоните доступные вам рукавы с теми же свежими nonce-промптами и >=3 повторами,
-сохраните `results.json`, лог, конфиг и скрипт. Пришлите PR или issue в
-[ildargiv/ai-flight-log-v100](https://github.com/ildargiv/ai-flight-log-v100) —
-запись в журнале и строку в feed сделаем вместе. Неудача оформляется с классом,
-признаком и обходом; медленная карта — не неудача.

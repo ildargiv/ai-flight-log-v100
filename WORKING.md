@@ -1,23 +1,25 @@
-# WORKING — проверенные настройки Tesla V100 (копировать как есть)
+# WORKING — proven settings for a Tesla V100 32 GB (copy as-is)
 
-Проверенные конфигурации запуска: **карта → модель/квант → память → цифры → откуда взять**.
-Каждая строка подтверждена записью журнала и сырьём в `results/`. Ничего не подобрано «на глаз»:
-если настройки здесь — значит они прогнаны протоколом `standard-v1` или A/B с proof из `environ`.
+Verified launch configurations: **card → model/quant → memory → numbers → where the evidence is**.
+Every row is backed by a journal entry and raw data in `results/`. Nothing is picked "by eye": if a
+setting is here, it has passed the `standard-v1` protocol or an A/B with proof from `environ`.
 
-Формат запроса, под который это написано: `V100 <объём VRAM> <название модели> <квант> tok/s`,
-`Strata V100 настройки`, `GGUF V100 сколько RAM нужно`.
+This file covers the **32 GB** cards. For the **16 GB** V100 line see the sibling log
+[`ai-flight-log-v100-16gb`](https://github.com/ildargiv/ai-flight-log-v100-16gb)
+(`WORKING.md` there, entry 013 = the ported 16 GB test).
 
 ---
 
-## Якорь: V100 SXM2 32 GB + Qwen3.8-Flash-Next IQ3_XXS, 262144 контекста
+## Anchor: V100 SXM2 32 GB + Qwen3.8-Flash-Next IQ3_XXS, 262,144 context
 
-Подтверждение: [№002](journal/entries/002.md) (протокол), [№005](journal/entries/005.md) (decode),
-[№009](journal/entries/009.md) (экспертный кэш), [№015](journal/entries/015.md) (живой A/B),
-сырьё: [`results/2026-11-05-standard-v100-sxm2-r1/`](results/2026-11-05-standard-v100-sxm2-r1/).
+Evidence: [No. 002](journal/entries/002.md) (protocol), [No. 005](journal/entries/005.md) (decode),
+[No. 009](journal/entries/009.md) (expert cache), [No. 015](journal/entries/015.md) (live A/B),
+raw: [`results/2026-11-05-standard-v100-sxm2-r1/`](results/2026-11-05-standard-v100-sxm2-r1/).
 
-Метео: driver `580.178.04-server`, PCIe 3.0 x16, лимит 300 Вт, Ryzen 5 5600G, 96 ГБ RAM 3200, Ubuntu 22.04.
+Conditions: driver `580.178.04-server`, PCIe 3.0 x16, 300 W limit, Ryzen 5 5600G, 96 GB RAM 3200,
+Ubuntu 22.04.
 
-Аргументы движка (профиль `launch-lan-open`):
+Engine arguments (profile `launch-lan-open`):
 
 ```json
 {
@@ -35,7 +37,7 @@
 }
 ```
 
-env (обязательно канал `env` в run-конфиге; после migration/update ключи теряются — RULES #9):
+env (the `env` channel of the run config is mandatory; keys are lost on migration/update — RULES #11):
 
 ```json
 {
@@ -47,126 +49,96 @@ env (обязательно канал `env` в run-конфиге; после m
 }
 ```
 
-Стартер с потолком memlock (без него движок локает PLE-таблицу и теряет page cache):
+Starter with a memlock cap (without it the engine locks the PLE table and loses the page cache):
 
 ```bash
 ulimit -l 8192
 strata launch --preset lan-open --yes --no-tui
 ```
 
-Что получается (engine timings, n=3, idle):
+What you get (engine timings, n=3, idle):
 
-| Замер | Значение |
+| Measurement | Value |
 |---|---|
 | prefill | **1280** (4k) / **1584** (16k) tok/s |
-| decode | **72.8** / **71.9**, короткий прогон **90.8** |
-| TTFT | 0.71–10.37 с |
-| prefill на длинном контексте | 1560 → 1364 → 1271 tok/s при 26.5K / 106K / 201K токенов |
-| decode на контексте | 70.4 / 68.6 / 63.4 tok/s при 4.5K / 35K / 139K |
-|needle (контекст) | 9/9 FOUND на 26.5K / 106K / 200.8K токенов |
-| экспертный кэш | 15 289 слотов, 24.4 ГиБ VRAM, попадание 96.2–99.0% |
-| KV streaming | 97.9–99.0% чтений в VRAM при сессиях на 200K токенов |
-| `PF_WMMA` | **+8.3…+10.0%** prefill, 16/16 пар; 20/20 и 24/24 ответов идентичны |
+| decode | **72.8** / **71.9**, short run **90.8** |
+| TTFT | 0.71–10.37 s |
+| long-context prefill | 1560 → 1364 → 1271 tok/s at 26.5K / 106K / 201K tokens |
+| decode vs context | 70.4 / 68.6 / 63.4 tok/s at 4.5K / 35K / 139K |
+| needle (context) | 9/9 FOUND at 26.5K / 106K / 200.8K tokens |
+| expert cache | 15,289 slots, 24.4 GiB VRAM, hit 96.2–99.0% |
+| KV streaming | 97.9–99.0% of reads hit VRAM with 200K-token sessions |
+| `PF_WMMA` | **+8.3…+10.0%** prefill, 16/16 pairs; 20/20 and 24/24 answers identical |
 
-Проверка, что тумблеры действительно в процессе (это часть настроек, а не опция):
+Verify the toggles are really in the process (this is part of the setting, not an option):
 
 ```bash
 pid=$(pgrep -x strata-host)
 tr '\0' '\n' < /proc/$pid/environ | grep '^STRATA_'
 ```
 
+> The anchor was measured on 2026-11-05, before the 32 GB SXM2 card moved to host 2. On host 1 the
+> card is now a 16 GB SXM2 (entry No. 019); the anchor line is not currently re-measurable there.
+
 ---
 
-## V100 PCIe 32 GB + Qwen3.8-Flash-Next IQ3_S, 131072 контекста
+## V100 PCIe 32 GB + Qwen3.8-Flash-Next IQ3_S, 131,072 context
 
-Подтверждение: [№017](journal/entries/017.md), сырьё:
+Evidence: [No. 017](journal/entries/017.md), raw:
 [`results/2026-11-08-standard-v100-pcie-32gb-iq3s-sm70/`](results/2026-11-08-standard-v100-pcie-32gb-iq3s-sm70/),
-готовый конфиг: [`configs/v100-pcie-iq3s-sm70.json`](configs/v100-pcie-iq3s-sm70.json).
+ready config: [`configs/v100-pcie-iq3s-sm70.json`](configs/v100-pcie-iq3s-sm70.json).
 
-Метео: driver 581.57, PCIe 3.0 x16, лимит **250 Вт** (пик 237 Вт), Xeon E5-2690 v4, **63.8 ГиБ RAM**, Windows.
+Conditions: driver 581.57, PCIe 3.0 x16, **250 W** limit (peak 237 W), Xeon E5-2690 v4,
+**63.8 GiB RAM**, Windows.
 
-Отличие от якоря — только `--max-context 131072`, `--spec 4`, `--vram-reserve-mib 1280`, `--spec-min-p 0.5`
-(полный список в файле конфига). env — те же пять ключей.
+Difference from the anchor — only `--max-context 131072`, `--spec 4`, `--vram-reserve-mib 1280`,
+`--spec-min-p 0.5` (full list in the config file). env — the same five keys.
 
-| Замер | stock | +5 тумблеров |
+| Measurement | stock | +5 toggles |
 |---|---|---|
 | prefill | 1220.7 / 1538.3 | 1247.1 / **1583.9** |
 | decode | 69.5 / 66.2 | 66.1 / **74.1** |
 | `PF_WMMA` A/B | 1387.0 | **1463.1** tok/s (+5.5%) |
-| decode-ядро (4 тумблера) | — | **+5…+7%**, 11 из 12 пар |
-| качество | — | 24/24 ответа байт-в-байт |
+| decode core (4 toggles) | — | **+5…+7%**, 11 of 12 pairs |
+| quality | — | 24/24 answers byte-identical |
 
-Важно про память: модель 77.9 ГБ при 63.8 ГиБ RAM не влезает в холодный кэш — первый круг после
-простоя проигрывает весь (записано как провал харнеса). Круг после паузы считать warm-up, не замером.
-
----
-
-## V100 SXM2 16 GB + Qwen3.8-Flash-Next IQ3_S, 262144 контекста
-
-Подтверждение: [№019](journal/entries/019.md), сырьё:
-[`results/2026-11-23-v100-sxm2-16gb-iq3s/`](results/2026-11-23-v100-sxm2-16gb-iq3s/).
-
-Карта с вдвое меньшей VRAM. Модель запускается и отвечает, но **экспертный кэш ужимается**:
-4447 слотов / 8.48 ГиБ VRAM вместо 15 289 слотов / 24.4 ГиБ, и попадание падает до
-**62–79%** (сразу после замерного прогона 83.3%) против 96–99% на 32 ГБ.
-
-```bash
-strata runtime start --profile launch-iq3_s-256k
-curl -s http://127.0.0.1:8080/health
-```
-
-| Метрика | 32 GB VRAM (якорь) | 16 GB VRAM |
-|---|---|---|
-| prefill 4k | 1280 | 624 / 670 |
-| prefill 16k | 1584 | 1274 |
-| decode | 72.8 / 71.9 (short 90.8) | 53.0 / 66.2 / 64.4 |
-| экспертный кэш | 15 289 слотов / 24.4 ГиБ | **4447 слотов / 8.48 ГиБ** |
-| hit rate | 96.2–99.0% | **62–79%** |
-| conversation cache | 16 ГиБ / 12 слотов | 8 ГиБ / 4 слота (дефолт по free RAM) |
-
-Цифры сняты `under-traffic` (n=2 и n=1) — это ориентир, не якорь: чистый перезамер на idle-сервере
-ещё не сделан.
-
-Что на 16 ГБ делать в первую очередь:
-1. **Проверить, что тумблеры вообще в процессе.** В №019 их в живом `environ` не оказалось ни одного,
-   хотя для IQ3_S это +5.5…+10% prefill и +5…7% decode (№017). Proof обязателен:
-   `tr '\0' '\n' < /proc/$(pgrep -x strata)/environ | grep '^STRATA_'`.
-2. **Гипотеза (не проверена, кандидат на отдельную запись — №020 занят Basalt):** уменьшать `--kv-resident` (32768 → 16384/8192),
-   чтобы отдать VRAM экспертному кэшу — именно он объясняет основную часть отставания.
-
+Memory caveat: a 77.9 GB model does not fit a 64 GiB cold cache — the first round after idle loses
+everything (recorded as a harness failure). Treat the round after a pause as warm-up, not a
+measurement.
 
 ---
 
 ## V100 SXM2 32 GB + DeepSeek-V4.1-Flash IQ2_XXS 2.00 bpw
 
-Подтверждение: [№018](journal/entries/018.md), сырьё:
+Evidence: [No. 018](journal/entries/018.md), raw:
 [`results/2026-11-20-v100-sxm2-dsv41-context/`](results/2026-11-20-v100-sxm2-dsv41-context/).
 
-Метео: второй хост парка, Xeon E5-2673 v3, **125 ГБ RAM**, NVMe под пакет, движок `strata-dsv41` 0.1.59 (sm_70).
+Conditions: the fleet's second host, Xeon E5-2673 v3, **125 GB RAM**, NVMe under the pack, engine
+`strata-dsv41` 0.1.59 (sm_70).
 
-| Контекст | prefill tok/s | decode tok/s | TTFT |
+| Context | prefill tok/s | decode tok/s | TTFT |
 |---|---|---|---|
-| 1k | 160 | 12.1 | 6.4 с |
+| 1k | 160 | 12.1 | 6.4 s |
 | 16k | 468 | 11.6 | — |
 | 64k | 584 | 11.6 | — |
-| 128k | **627** | 10.4 | 209 с |
+| 128k | **627** | 10.4 | 209 s |
 
-Вывод для повторяющих: на Volta эта модель живая, но медленная; prefill растёт с длиной, decode
-плоский ~10–13. NVMe под пакет даёт +11–16% prefill (наблюдение, не A/B).
+Takeaway for replicators: on Volta this model is alive but slow; prefill grows with length, decode
+is flat ~10–13. NVMe under the pack gives +11–16% prefill (observation, not an A/B).
 
 ---
 
-## Lapilli/Basalt v0.6.0-v100.1 на V100 SXM2 32 GB (`.basalt`-паки)
+## Lapilli/Basalt v0.6.0-v100.1 on V100 SXM2 32 GB (`.basalt` packs)
 
-Подтверждение: [№020](journal/entries/020.md) (Qwen3.8-Flash-Next UD-Q4_K_XL),
-[№021](journal/entries/021.md) (Inkling 2 Mini NVFP4 DQ8), сырьё:
+Evidence: [No. 020](journal/entries/020.md) (Qwen3.8-Flash-Next UD-Q4_K_XL),
+[No. 021](journal/entries/021.md) (Inkling 2 Mini NVFP4 DQ8), raw:
 [`results/2026-11-28-v100-sxm2-basalt-v06-vs-v04/`](results/2026-11-28-v100-sxm2-basalt-v06-vs-v04/),
 [`results/2026-11-28-v100-sxm2-inkling2-mini-nvfp4-dq8/`](results/2026-11-28-v100-sxm2-inkling2-mini-nvfp4-dq8/).
 
-Метео: второй хост `omarchy` — Xeon E5-2673 v3 (24 потока, **без AVX-512** → expert-ядра на AVX-2),
-125 ГиБ RAM, driver 580.178.04, CUDA 12.9.86, gcc-14.
+Conditions: second host `omarchy` — Xeon E5-2673 v3 (24 threads, **no AVX-512** → expert kernels on
+AVX-2), 125 GiB RAM, driver 580.178.04, CUDA 12.9.86, gcc-14.
 
-Сборка под sm_70 (389/389 целей, ошибок нет):
+Build for sm_70 (389/389 targets, no errors):
 
 ```bash
 cmake -S . -B build70-v06 -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -178,44 +150,45 @@ cmake -S . -B build70-v06 -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build70-v06 -j 8
 ```
 
-Для Inkling/`hy4flash` на CUDA 12.8+ дополнительно нужен патч `CMakeLists.txt`: `basalt_arch_120a`
-компилирует Qwen/Jina-ядра только под `sm_120a`, иначе window-gemm падает с `no kernel image is
-available for execution on the device`. Бэкап патча — `CMakeLists.txt.pre-sm70-fix` (№021).
+For Inkling/`hy4flash` on CUDA 12.8+ a `CMakeLists.txt` patch is additionally required:
+`basalt_arch_120a` compiles Qwen/Jina kernels only for `sm_120a`, otherwise window-gemm fails with
+`no kernel image is available for execution on the device`. Patch backup —
+`CMakeLists.txt.pre-sm70-fix` (No. 021).
 
-Сервис Qwen Flash-Next на 262k:
+Qwen Flash-Next service at 262k:
 
 ```bash
 bin/basalt serve --config configs/serve-262k-v06.json --reasoning-budget-tokens 256
 ```
 
-| Модель | Контекст | prefill tok/s | decode tok/s |
+| Model | Context | prefill tok/s | decode tok/s |
 |---|---|---|---|
 | Qwen3.8-Flash-Next UD-Q4_K_XL (77.5 GiB) | 262144 (bench 133249) | 1437.5 / 1465.5 / 1456.5 / 1330 (16k/32k/64k/131k) | 68.4 / 146.8 / 72.2 (conv/struct/prose) |
-| Inkling-2-Mini NVFP4 DQ8 (19 GiB) | 65536 (глубокий 505469) | 1427 / 1352 / 1218; 1019 / 680 / 467 (16k/32k/64k; 131k/262k/524k) | 121.2 / 215.7 / 101.6 |
+| Inkling-2-Mini NVFP4 DQ8 (19 GiB) | 65536 (deep 505469) | 1427 / 1352 / 1218; 1019 / 680 / 467 (16k/32k/64k; 131k/262k/524k) | 121.2 / 215.7 / 101.6 |
 
-Важно: v0.6 против v0.4 — без регрессии и без доказанного выигрыша (все дельты ≤1.9%, `-r 1`).
-Inkling на 512k идёт с вытеснением экспертов в RAM (`ram_experts_mib=7059`), decode после длинного
-prefill падает до ~26 tok/s. Не якорь.
+Note: v0.6 vs v0.4 — no regression and no proven win (all deltas ≤1.9%, `-r 1`). Inkling at 512k
+evicts experts to RAM (`ram_experts_mib=7059`), decode after the long prefill drops to ~26 tok/s.
+Non-anchor.
 
 ---
 
-## Дрофтеры на V100 (что брать, чтобы не мерить самому)
+## Drafters on V100 (what to take so you don't measure it yourself)
 
-Подтверждение: [№014](journal/entries/014.md), [№016](journal/entries/016.md).
+Evidence: [No. 014](journal/entries/014.md), [No. 016](journal/entries/016.md).
 
-| Модель | Без дрофтера | MTP | DFlash2 | DSpine |
+| Model | No drafter | MTP | DFlash2 | DSpine |
 |---|---|---|---|---|
 | Qwen3.8-27B IQ3_XXS | 34.39 | 62.69 | **71.08** (n7) | 62.03 |
 | Qwen3.8-27B UD-Q4_K_M | 34.68 | 74.57 | 77.85 | **80.84** (n15) |
 
-DFlash2 ≈ **2×** без вопросов. DSpine требует патча сборки (фикс в №016) и работает только в форке
-`llama.cpp` ветки `dspine` под sm_70; в Strata его нет. Максимальный контекст UD-Q4_K_M + DSpine:
-`n15 ≥ 131072`, `n8 ≥ 229376`.
+DFlash2 ≈ **2×** without caveats. DSpine needs a build patch (fix in No. 016) and works only in the
+`llama.cpp` fork branch `dspine` on sm_70; it does not exist in Strata. Max context for UD-Q4_K_M +
+DSpine: `n15 ≥ 131072`, `n8 ≥ 229376`.
 
 ---
 
-## Что НЕ является настроением этих файлов
+## What is NOT a setting in these files
 
-- Числа из HTTP-стрима — правила журнала требуют engine timings ([`RULES.md`](RULES.md), №7).
-- Decode без 4 повторов на idle-сервере — наблюдение, не вывод (№5).
-- Разница <3 tok/s — шум (№5).
+- Numbers from the HTTP stream — the journal requires engine timings ([`RULES.md`](RULES.md) #6).
+- Decode without 4 repeats on an idle server — observation, not a conclusion (#5).
+- A difference <3 tok/s — noise (#5).

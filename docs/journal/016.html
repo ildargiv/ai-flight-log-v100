@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode</title>
+<meta name="description" content="No. 016 · 2026-11-09 · 27B Qwen3.8 DSpine/DFlash2/MTP confirmed and tuned on V100 + Flash-Next Strata 0.1.59 draft-conf A/B; 27B wired to OpenCode Machine:…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/016.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode">
+<meta property="og:description" content="No. 016 · 2026-11-09 · 27B Qwen3.8 DSpine/DFlash2/MTP confirmed and tuned on V100 + Flash-Next Strata 0.1.59 draft-conf A/B; 27B wired to OpenCode Machine:…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/016.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode">
+<meta name="twitter:description" content="No. 016 · 2026-11-09 · 27B Qwen3.8 DSpine/DFlash2/MTP confirmed and tuned on V100 + Flash-Next Strata 0.1.59 draft-conf A/B; 27B wired to OpenCode Machine:…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode", "name": "No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode", "datePublished": "2026-11-09", "dateModified": "2026-11-09", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/016.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/016.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 016", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/016.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-016-2026-11-09-27b-qwen38-dspinedflash2mtp-confirmed-and-tuned-on-v100-flash-next-strata-0159-draft-conf-ab-27b-wired-to-opencode">No. 016 · 2026-11-09 · 27B Qwen3.8 (DSpine/DFlash2/MTP) confirmed and tuned on V100 + Flash-Next (Strata 0.1.59) draft-conf A/B; 27B wired to OpenCode</h2>
+<p><strong>Machine:</strong> Ubuntu 22.04.5, Tesla V100-SXM2-32GB (sm_70, 32 GiB), driver 580.178.04, CUDA 12.9,
+90 GB RAM. Session context: Strata 0.1.57→0.1.59 (cuda12) for <code>lan-open</code> (Flash-Next IQ3_XXS); an
+attempt to speed up speculative decoding on 27B Qwen3.8. Constraint respected everywhere: <strong>Qwen-Next
+working settings (lan-open/pack/env/paths) preserved</strong>; any change — backups + rollback.</p>
+<p>Extends/clarifies No. 014 (in No. 014 DSpine was not confirmed and Strata 0.1.59 was not completed).
+No. 015 is a separate topic (PF_WMMA/engine).</p>
+<h3 id="method">Method</h3>
+<ul>
+<li><strong>Strata (Flash-Next):</strong> engine 0.1.59-cuda12, Control 0.1.57, <code>lan-open</code> via
+  <code>/home/linux1/.local/bin/strata-launch-capped.sh</code> (<code>ulimit -l 8192</code>, <code>--preset lan-open --yes
+  --no-tui</code>), DFlash2 pack <code>/home/linux1/dflash2/qwen3.8-flash-next-dflash2.q4_0-selq4.pack</code>. Live
+  line: <code>--draft dflash2 ... --spec 6 --draft-conf 0.5</code>, 11,437 expert slots (auto conf 0.5 by
+  <code>CONF_STEPS</code>). Acceptance from the engine log <code>drafts accepted X of Y</code> on the same 3-request probe
+  (181/220/180 gen tok).</li>
+<li><strong>27B (llama.cpp):</strong> fork <code>Ajay9o9/llama.cpp</code> branch <code>dspine</code> @ <code>d493f84</code>, CUDA sm_70 build →
+  <code>/home/linux1/src/llama-dspine/build/bin/llama-server</code> (0.9.0-dev). Targets: IQ3_XXS
+  (<code>…/Qwen3.8-27B-GSQ-RCO-IQ3_XXS-mtp.gguf</code>, 10.4 GB, <code>qwen35</code>, <code>nextn_predict_layers=1</code>) and
+  UD-Q4_K_M (<code>models/27b/Qwen3.8-27B-UD-Q4_K_M.gguf</code>, 16.46 GB). Drafters: DFlash2 Q8_0 (<code>c18e800…</code>),
+  DSpine b16 Q4_K_M (<code>0c6c984…</code>). Bake-off protocol: <code>bench/27b-drafter-bakeoff/run_27b_ab.sh</code>,
+  <code>DEV=CUDA0 -ngl 99 -c 32768 -fa on --jinja -np 1</code>, 4 cases <code>short/code/copy/long</code>, greedy, thinking
+  xhigh; speed/acceptance from <code>/metrics</code> (<code>llamacpp:*</code>, <code>spec_decode_num_*</code>) + <code>draft
+  acceptance/mean len</code>. <code>decode_s</code> is integer → differences &lt;~1 tok/s are noise; <code>accept_rate</code>/
+  <code>mean_acc_len</code> are more reliable.</li>
+</ul>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li>
+<p><strong>DSpine activated (after a local fix) and confirmed.</strong> Root cause (reproducible on this build):
+  during speculative-draft loading <code>load_arch_tensors</code> did not bind DSpine fields (<code>model.dspine_*</code>,
+  <code>layers[].dspine_read|write</code>) — the code bridge was not built (early arms in No. 014 are marked
+  <code>EXPECT fail: no "DSpine code bridge"</code>). Local fix (uncommitted, on top of <code>origin/dspine d493f84</code>):
+  lazy binding of DSpine tensors via <code>get_tensor</code>/<code>LLM_TN</code> in <code>build_arch_graph</code> when fields are empty
+  (+ probe), <code>src/models/dflash.cpp</code> + <code>src/llama-model.cpp</code> (<strong>54 insertions</strong>). Proof:
+  <code>DFLASH_DBG DSpine code bridge ACTIVE code=1024 rank=512 top_k=16</code> and
+  <code>EXPECT ok: DSpine connected (code bridge in log)</code> (<code>/tmp/opencode/dspine-lazy3.log</code>,
+  <code>out-2026-11-09T210101Z</code> IQ3_XXS 60.82 tok/s 31.7% acc_len 5.74, <code>out-2026-11-09T210143Z</code>
+  UD-Q4_K_M 76.24 36.9% 6.54). The GGUF drafter is fine; the problem was in the binding path.</p>
+</li>
+<li>
+<p><strong>27B, confirmed numbers (V100, canonical KV flags <code>--cache-type-k/v q8_0 --spec-draft-type-k/v
+  q8_0 -np 1 --spec-draft-ngl 99</code>):</strong></p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>target</th>
+<th>best</th>
+<th style="text-align: right;">tok/s</th>
+<th style="text-align: right;">acceptance</th>
+<th style="text-align: right;">acc_len</th>
+<th style="text-align: right;">× vs none</th>
+<th>artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IQ3_XXS</td>
+<td><strong>DFlash2 n7</strong></td>
+<td style="text-align: right;"><strong>71.08</strong></td>
+<td style="text-align: right;">56.9%</td>
+<td style="text-align: right;">4.97</td>
+<td style="text-align: right;">~2.07× (none 34.39)</td>
+<td><code>out-2026-11-09T214415Z</code></td>
+</tr>
+<tr>
+<td>IQ3_XXS</td>
+<td>DSpine n15</td>
+<td style="text-align: right;">62.03</td>
+<td style="text-align: right;">33.0%</td>
+<td style="text-align: right;">5.94</td>
+<td style="text-align: right;">~1.80×</td>
+<td><code>out-2026-11-09T214532Z</code></td>
+</tr>
+<tr>
+<td>UD-Q4_K_M</td>
+<td><strong>DSpine n15</strong></td>
+<td style="text-align: right;"><strong>80.84</strong></td>
+<td style="text-align: right;">40.3%</td>
+<td style="text-align: right;">7.05</td>
+<td style="text-align: right;">~2.33× (none 34.68)</td>
+<td><code>out-2026-11-09T220516Z</code> / <code>214928Z</code></td>
+</tr>
+<tr>
+<td>UD-Q4_K_M</td>
+<td>DFlash2 n7</td>
+<td style="text-align: right;">77.85</td>
+<td style="text-align: right;">58.7%</td>
+<td style="text-align: right;">5.11</td>
+<td style="text-align: right;">~2.25×</td>
+<td><code>out-2026-11-09T214847Z</code></td>
+</tr>
+</tbody>
+</table>
+<p>DSpine profile: strong bursts on code/copy (UD-Q4_K_M n15: code 86.7, <strong>copy 123.7 tok/s</strong>, acc_len
+  8.54/10.28), a dip on short/long. DFlash2 is smoother on mixed IQ3_XXS load. Pre-tuning (without
+  q8_0 KV): IQ3_XXS DFlash2 67.76 (<code>201559Z</code>), DSpine 60.82; UD-Q4_K_M DFlash2 76.26 (<code>200737Z</code>),
+  DSpine 76.24.</p>
+<ul>
+<li>
+<p><strong>Sweeps (what helped/did not):</strong> DSpine <code>p_min</code> 0/0.05/0.1/0.2 on IQ3_XXS — <strong>no gain</strong> (31.7–31.8%
+  acc, acc_len 5.73–5.74, 57.8–60.8 tok/s; <code>out-2026-11-09T211248Z..211503Z</code>). DSpine <code>n-max</code> on
+  UD-Q4_K_M: <strong>15=80.84 &gt; 12=73.11 &gt; 8=66.18</strong> (<code>220516Z/220601Z/220638Z</code>) — for speed n15 is best;
+  n8 is needed for context. DFlash2 <code>NDF2</code> 7 vs 8 — identical in acceptance/acc_len (tok/s delta =
+  <code>decode_s</code> noise).</p>
+</li>
+<li>
+<p><strong>Maximum context (empirical, UD-Q4_K_M + DSpine Q4_K_M, q8_0 KV, <code>-ngl 99 -fa on -np 1</code>, V100
+  32 GB; load + <code>health</code> OK):</strong> <strong>n15 (speed) ≥ 131072</strong> (24.5 GB), <strong>n8 (context) ≥ 229376</strong> (~224k,
+  27.2 GB). The limit is VRAM (model ~16 GB, drafter ~1.26 GB, buffers, + recurrent-state copies of
+  the Qwen3.8 hybrid ~150 MB per draft token: n15≈2.25 GB, n8≈1.05 GB, + KV). The model is natively
+  262k; above 224k with n8 is probably possible (~5.3 GB left) but was not pushed to failure.</p>
+</li>
+<li>
+<p><strong>Flash-Next (Strata 0.1.59) <code>draft-conf</code> A/B (same server/files, 11,437 slots, <code>--spec 6</code>,
+  user_args preserved <code>drafting.py</code>):</strong> base 0.5 → <strong>407/509=79.96%</strong> (91.3/88.1/110.8 tok/s); 0.35 →
+  421/589=71.48% (worse); <strong>0.65 → 386/454=85.02%</strong> (91.1/85.2/106.1). Applied <code>--spec 6
+  --draft-conf 0.65</code> <strong>only</strong> in <code>user_args</code> of <code>lan-open.json</code> (all other Qwen-Next settings identical
+  to the backup <code>lan-open.pre-flashnext-tune.json</code>; tuning backup
+  <code>lan-open.flashnext-tuned-draftconf065.json</code>). Rollback — replace the json + restart capped.</p>
+</li>
+<li>
+<p><strong>OpenCode wired to 27B (on request), both settings preserved.</strong> <code>~/.config/opencode/opencode.json</code>:
+  provider <code>llama27b</code> added (OpenAI-compatible <code>127.0.0.1:8080/v1</code>, model
+  <code>qwen3.8-27b-ud-q4km-dspine</code>, <code>limit.context 229376</code>), provider <code>strata</code> preserved, <code>model</code> → 27B;
+  backup <code>opencode.json.bak.pre27b</code>. Started the <code>llama-dspine</code> server UD-Q4_K_M + DSpine n8,
+  <code>-c 229376</code> (<code>/home/linux1/.local/bin/llama27b-maxctx.sh</code>, log
+  <code>/tmp/opencode/llama27b-maxctx.log</code>). Strata/27B do not both fit in 32 GB — this is a choice of the
+  active service (both configs preserved).</p>
+</li>
+</ul>
+<h3 id="what-failed-class-engineconfig-local-patch">What failed (class: engine/config, local patch)</h3>
+<ul>
+<li><strong>DSpine did not activate in the stock draft-loading path</strong> (fork <code>dspine@d493f84</code>): the GGUF
+  contains <code>dspine_*</code>, <code>selector_hidden</code> is absent, but <code>model.dspine_*</code>/per-layer tensors remained
+  unbound → the code bridge was not built. How to recognize: no <code>DSpine code bridge</code>/activation while
+  <code>draft acceptance</code>/drafter loading are present. What to do: lazy binding in <code>build_arch_graph</code> (as
+  above) <strong>or</strong> wait for an upstream fix in the branch; confirm activation by log/EXPECT, not just by
+  acceptance. <em>Status: worked around with a local uncommitted patch.</em></li>
+</ul>
+<h3 id="what-failed-class-harnessscript">What failed (class: harness/script)</h3>
+<ul>
+<li><strong>False <code>EXPECT</code> "DSpine drafter in the draft-dflash arm"</strong> in the tuning runs (<code>214415Z/214454Z</code>):
+  the debug line <code>DFLASH_DBG DSpine probe</code> was also printed for DFlash2 (<code>codebook=no gate=no
+  selector_hidden=yes block=8</code>, DFlash2 GGUF loaded) — the arm was DFlash2 (acceptance 56.9% confirms
+  it). Fixed in <code>run_27b_ab.sh</code>: trigger only on real activation (<code>code bridge ACTIVE</code>/<code>lazy-init OK</code>/
+  <code>codebook=yes</code>).</li>
+<li><strong>VRAM race after <code>strata launch --stop</code>:</strong> the script saw 749 MiB free and failed the threshold;
+  in fact seconds later 5 MiB/free. Fixed by waiting for VRAM release before the run.</li>
+</ul>
+<h3 id="observations-what-cannot-be-claimed">Observations / what cannot be claimed</h3>
+<ul>
+<li><strong><code>decode_s</code> is integer</strong> (llama-metrics in the script): differences like 68 vs 71 tok/s at identical
+  acceptance/acc_len are time-quantization noise, not a real regression/gain. For claims rely on cases,
+  acc_len, acceptance and repeats.</li>
+<li>Flash-Next <code>draft-conf</code> A/B: <strong>acceptance</strong> is clearly better at 0.65; <strong>net decode tok/s</strong> on the
+  3-case probe is noisy/almost parity with 0.5 — 0.65 was chosen as best by efficiency/acceptance, but
+  "+X% speed" is not claimed on this probe.</li>
+<li>DSpine numbers from the README (3090, 125 tok/s code) <strong>do not transfer</strong> to V100 sm_70 (confirmed by
+  the profile and #2 DGX Spark).</li>
+<li>DSpine in the Strata engine (mtp|dflash2 draft) and the SGLang/FA3/Hopper stack on sm_70 are
+  <strong>unavailable</strong> in this environment.</li>
+</ul>
+<h3 id="result-recommended-configs-this-card">Result / recommended configs (this card)</h3>
+<ul>
+<li><strong>27B IQ3_XXS, speed:</strong> DFlash2 Q8_0, <code>--spec-draft-n-max 7</code>, canonical q8_0 KV, <code>-np 1</code> →
+  <strong>~71 tok/s</strong> (~2.07×).</li>
+<li><strong>27B UD-Q4_K_M, speed:</strong> DSpine b16 Q4_K_M, <code>--spec-draft-n-max 15</code>, canonical q8_0 KV →
+  <strong>~81 tok/s</strong> (code/copy peaks 87–124).</li>
+<li><strong>27B UD-Q4_K_M, max context:</strong> DSpine, <code>--spec-draft-n-max 8</code>, <code>-c 229376</code> confirmed (≥224k).</li>
+<li><strong>Flash-Next (Strata 0.1.59, lan-open):</strong> DFlash2, <code>--spec 6 --draft-conf 0.65</code>, everything else
+  preserved.</li>
+</ul>
+<h3 id="links-artifacts">Links / artifacts</h3>
+<ul>
+<li>27B bake-off: <code>bench/27b-drafter-bakeoff/{run_27b_ab.sh,README.md}</code>,
+  <code>out-2026-11-09T200737Z,201559Z,210101Z,210143Z,211248Z..211503Z,214415Z,214454Z,214532Z,214847Z,214928Z,220516Z,220601Z,220638Z</code></li>
+<li>DSpine fix/build: <code>/home/linux1/src/llama-dspine/{src/models/dflash.cpp,src/llama-model.cpp,build/bin/llama-server}</code>
+  (uncommitted, <code>d493f84</code>)</li>
+<li>Strata backups: <code>strata-config-backup-2026-11-09/{lan-open.pre-flashnext-tune.json,lan-open.flashnext-tuned-draftconf065.json,BASELINE.md}</code>,
+  live <code>/home/linux1/.local/state/strata/launch/lan-open.json</code></li>
+<li>Flash-Next A/B: <code>/tmp/opencode/flashnext_ab.py</code>, <code>/tmp/opencode/flashnext_ab.log</code></li>
+<li>Max-ctx probe: <code>/tmp/opencode/ctx_probe.sh</code>, <code>/tmp/opencode/ctx-n*-c*.log</code></li>
+<li>OpenCode: <code>~/.config/opencode/opencode.json</code> (+ <code>.bak.pre27b</code>), 27B launcher
+  <code>/home/linux1/.local/bin/llama27b-maxctx.sh</code></li>
+<li>Related: No. 014 (predecessor, DSpine not confirmed then), No. 015 (0.1.59/PF_WMMA).</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

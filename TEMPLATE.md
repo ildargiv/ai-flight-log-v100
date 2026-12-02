@@ -1,30 +1,43 @@
-# Шаблон записи
+# Entry template
+
+Append-only. Copy, fill every field, **never invent data** — write `not measured`. Rules:
+[`RULES.md`](RULES.md). Terminology: [`GLOSSARY.md`](GLOSSARY.md). Next number = previous + 1
+(`No. NNN`); never renumber. Corrections are new `correction` entries.
 
 ```markdown
-## №NNN · YYYY-MM-DD · движок X.Y.Z · <заголовок: что и зачем мерили/пробовали>
+## No. NNN · YYYY-MM-DD · engine X.Y.Z · <title: what and why was measured/tried>
 
-Поисковые оси (обязательно, дословно, одной строкой — по ним запись находят снаружи):
-Карта: <Tesla V100 SXM2 32 GB (10de:1db5)> | VRAM: <32 GB> | RAM: <96 GB>
-Модель: <Qwen3.8-Flash-Next IQ3_XXS, 71 GB, 2 шарда> | Контекст: <262144> | KV: <int8>
-Итог: <prefill … / decode … tok/s; или «неудача: <симптом>>
+Search axes (mandatory, verbatim, one line — this is how the entry is found from outside):
+Card: <Tesla V100 SXM2 32 GB (10de:1db5)> | VRAM: <32 GB> | RAM: <96 GB>
+Model: <Qwen3.8-Flash-Next IQ3_XXS, 71 GB, 2 shards> | Context: <262144> | KV: <int8>
+Result: <prefill … / decode … tok/s; or "failure: <symptom>">
 
-Метео: <карта, драйвер, линк, температура, лимит, кто ещё висит на сервере>
-Конфиг: <dev ссылки/ключевые аргументы; хеш user_args>
-Если настройка признана рабочей — строка «См. WORKING.md, раздел <модель>»; если тупик — «См. DEAD-ENDS.md, <симптом>».
+**Conditions:** <card, driver, link, temperature, power limit, what else is on the server>
+**Config:** <dev links / key args; user_args hash>
+If the setting is proven working — line "See WORKING.md, section <model>"; if a dead end —
+"See DEAD-ENDS.md, <symptom>".
 
-### Успешное
-- <цифра/наблюдение> — <как воспроизвести>
+### What worked
+- <number/observation> — <how to reproduce>
 
-### Неудачное  (class: железо|драйвер|движок|конфиг|оператор|харнес)
-- <что сломалось/удивило>
-  - как понять, что это оно: <признак, лог-строка, цифра-аномалия>
-  - что делать вместо: <фикс/обход>
+### What failed  (class: hardware|driver|engine|config|operator|harness)
+- <what broke / surprised>
+  - **How to recognize it:** <signal, log line, anomalous number>
+  - **What to do instead:** <fix / workaround>
 
-### Цифры (если меряли; engine-timings, n=повторы)
+### Numbers (if measured; class engine|client; n=repeats)
 | arm | prompt t | reused | prefill tok/s | decode tok/s | note |
 
-### Вывод (что понял сегодня; что остаётся необъяснённым)
-Ссылки: results/<дата>-<протокол>-<карта>/ (results.json, outputs.jsonl, engine.log), configs/…, комммиты.
+### Conclusion
+<what was learned today; what remains unexplained; what to measure next>
+Links: results/<date>-<protocol>-<card>/ (results.json, outputs.jsonl, engine.log), configs/…, commits.
 ```
 
-Правила заполнения — в `RULES.md`. Пустые поля не выдумывать: писать `не мерялось`.
+**Machine part.** Add one matching line to `journal/feed.jsonl` (schema in `RULES.md` rule 7).
+Keep numbers identical to those in the entry.
+
+**Language.** English. Quoted engine output verbatim. Units explicit. `not measured` instead of
+empty/invented fields. Non-anchor entries set `anchor: false`.
+
+**Scope.** 32 GB cards only. A 16 GB-card test belongs in
+[`ai-flight-log-v100-16gb`](https://github.com/ildargiv/ai-flight-log-v100-16gb).

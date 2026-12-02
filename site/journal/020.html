@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit `6f0a1e6b`) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise</title>
+<meta name="description" content="No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 commit 6f0a1e6b · upgrade from v0.4: Flash-Next UD-Q4KXL works, speed difference within noise Se…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/020.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit `6f0a1e6b`) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise">
+<meta property="og:description" content="No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 commit 6f0a1e6b · upgrade from v0.4: Flash-Next UD-Q4KXL works, speed difference within noise Se…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/020.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit `6f0a1e6b`) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise">
+<meta name="twitter:description" content="No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 commit 6f0a1e6b · upgrade from v0.4: Flash-Next UD-Q4KXL works, speed difference within noise Se…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit `6f0a1e6b`) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise", "name": "No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit `6f0a1e6b`) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise", "datePublished": "2026-11-28", "dateModified": "2026-11-28", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/020.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/020.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 020", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/020.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-020-2026-11-28-engine-lapillibasalt-v060-v1001-commit-6f0a1e6b-upgrade-from-v04-flash-next-ud-q4_k_xl-works-speed-difference-within-noise">No. 020 · 2026-11-28 · engine Lapilli/Basalt v0.6.0-v100.1 (commit <code>6f0a1e6b</code>) · upgrade from v0.4: Flash-Next UD-Q4_K_XL works, speed difference within noise</h2>
+<p>Search axes:
+Card: <strong>Tesla V100-SXM2-32GB (10de:1db5), GPU 0</strong> | VRAM: <strong>32 GB</strong> | RAM: <strong>125 GiB (Xeon E5-2673 v3, 24 cores)</strong>
+Model: <strong>Qwen3.8-Flash-Next UD-Q4_K_XL <code>.basalt</code>, 77.5 GiB placed (108 GB file)</strong> | Context: <strong>262144 in the server; 133249 in bench</strong> | KV: <strong>elastic 1.0/7.1 GiB cuda0</strong>
+Result: <strong>prefill 1329–1466 tok/s, decode 68 / 147 / 72 tok/s; v0.6 vs v0.4 — all differences ≤1.9%, within noise</strong></p>
+<p><strong>This is not the anchor</strong> (RULES #4): a different quant (UD-Q4_K_XL instead of IQ3_XXS), a different
+engine line (Lapilli/Basalt instead of Strata 0.1.x) and the second host. This entry does not move the
+No. 002/005 anchor line.</p>
+<p>See <code>WORKING.md</code>, section "Lapilli/Basalt v0.6.0-v100.1 on V100 SXM2 32 GB"; build traps —
+<code>DEAD-ENDS.md</code>, section "Lapilli/Basalt on Volta".</p>
+<h3 id="conditions">Conditions</h3>
+<p>Host <code>omarchy</code> (the fleet's second host, see No. 018): Xeon E5-2673 v3, 24 threads, 125 GiB RAM,
+driver <code>580.178.04</code>, <code>nvcc 12.9.86</code>, gcc-14, CMake/Ninja. <code>basalt-bench</code> reports <code>power limit 300 W</code>.
+CPU without AVX-512: the engine prints <code>the expert kernels run on AVX-2</code>. Before the measurements the
+GPU was mostly busy with ComfyUI (~308 MiB); the Lapilli server was not listening, port 8080 free.
+No foreign traffic on the profile during the measurements.</p>
+<h3 id="launch-config">Launch config</h3>
+<p>Source build of <code>v0.6.0-v100.1</code>:</p>
+<pre><code>cmake -S . -B build70-v06 -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CUDA_ARCHITECTURES=70 -DBASALT_MODELS=qwen4exp \
+  -DCMAKE_CUDA_COMPILER=/usr/local/cuda-12.9/bin/nvcc \
+  -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/gcc-14 \
+  -DCMAKE_C_COMPILER=/usr/bin/gcc-14 -DCMAKE_CXX_COMPILER=/usr/bin/g++-14 \
+  -DCMAKE_CUDA_FLAGS=&quot;-allow-unsupported-compiler&quot; -DCMAKE_CUDA_RUNTIME_LIBRARY=Shared
+cmake --build build70-v06 -j 8
+</code></pre>
+<p>389/389 targets, no errors. The old binary is kept as <code>bin/basalt.v0.4.backup</code> (234 MiB → the new one
+255 MiB). Server config — <code>configs/serve-262k-v06.json</code> (<code>version 2</code>, <code>0.0.0.0:8080</code>,
+<code>max-context 262144</code>, alias <code>Qwen3.8-Flash-Next UD-Q4_K_XL</code>), launch
+<code>bin/basalt serve --config serve-262k.json --reasoning-budget-tokens 256</code>.</p>
+<p>Bench: <code>basalt-bench --model Qwen3.8-FN-UD-Q4_K_XL.basalt --engine &lt;A|B&gt; -t conv,struct,prose
+-p 16384,32768,65536,131072 --seed 1 -r 1 --logs &lt;dir&gt;</code>. <strong>ABBA</strong> scheme: A1=new, B1=old, B2=old,
+A2=new, the engine fully restarted between runs (cold load).</p>
+<h3 id="what-worked">What worked</h3>
+<ul>
+<li><strong>The new binary brings the service up and answers.</strong> A smoke request to
+  <code>/v1/chat/completions</code> returned exactly <code>PONG v06</code>. Load <strong>192.6 s</strong> (cuda0 28.8 GiB + RAM 48.7 GiB),
+  HTTP ready <strong>230 s</strong> after start, <code>vision=gpu0</code>, video on (FFmpeg 9). Not a single failed test.</li>
+<li><strong>No speed regression.</strong> Across all seven arms the new engine equals the old one within noise:
+  prefill 16k/32k/64k/131k — 1437.5 / 1465.5 / 1456.5 / 1330 tok/s vs 1436.5 / 1470 / 1458 / 1332;
+  decode conv 68 vs 67, struct 147 vs 145, prose 72 vs 72. The maximum difference is <strong>+1.9%</strong> on
+  decode (conv: 68.4 vs 67.1; struct +1.0%, prose −0.4%), prefill differs by no more than 0.3% —
+  below the RULES #5 threshold.</li>
+<li><strong>Speculative decoding still works.</strong> Draft acceptance on the new build: conv 68.2% / draft 2.20,
+  struct 98.0% / 6.92, prose 63.7% / 1.78; on the old one 67.5% / 2.00, 97.7% / 6.92, 65.3% / 1.83.
+  The difference favors the new build on struct and conv, the old one on prose; all within noise.</li>
+<li><strong>A 131k prompt reads without degradation</strong>: 1329–1332 tok/s at 133,205 tokens vs 1434–1441 at 16k
+  (−7%), i.e. the previous picture holds.</li>
+<li><strong>In the smoke session the drafter went 7/7</strong>, TTFT 1.1 s, expert cache hit 62.7%, <code>pcie=0.0%</code> —
+  expected on a short 61-token prompt.</li>
+</ul>
+<h3 id="what-failed-class-harness">What failed  (class: harness)</h3>
+<ul>
+<li><strong>The RULES #5 threshold was not met: decode was measured with n=1 per arm, not n≥4.</strong> ABBA gives
+  two independent rounds per binary, but there are no repeats inside an arm; the 67→68 tok/s difference
+  is formally "within noise", not proof of an improvement.</li>
+<li><strong>How to recognize it:</strong> <code>basalt-bench ... -r 1</code>, one row per fixture in the A1/A2/B1/B2 tables.</li>
+<li><strong>What to do instead:</strong> repeat the scheme with <code>-r 4</code> on an idle server and report mean ± stddev;
+    until then every delta in this entry is an observation, not a conclusion.</li>
+<li><strong>Bench uses <code>max-context 133249</code>, not the 262144 from the service config.</strong></li>
+<li><strong>How to recognize it:</strong> the line <code>basalt-bench: starting … --max-context 133249</code> in the logs.</li>
+<li><strong>What to do instead:</strong> for context arms ≥131k, start the server manually with
+    <code>--max-context 262144</code> and measure through the API; in this entry 131k is the bench ceiling.</li>
+</ul>
+<h3 id="what-failed-class-config">What failed  (class: config)</h3>
+<ul>
+<li><strong>The built binary only knows <code>qwen4exp</code>.</strong> <code>BASALT_MODELS=qwen4exp</code> excludes the <code>inkling2</code> and
+  <code>hy4flash</code> families, so the downloadable <code>Inkling-2-Mini-NVFP4-DQ8.basalt</code> and
+  <code>Hy4-flash-NVFP4.basalt</code> will not start on this binary.</li>
+<li><strong>How to recognize it:</strong> the cmake configuration and the absence of <code>libmodel_inkling2*</code> /
+    <code>libmodel_hy4flash*</code> in <code>build70-v06/</code>.</li>
+<li><strong>What to do instead:</strong> a separate rebuild with <code>BASALT_MODELS=qwen4exp,inkling2,hy4flash</code> and a
+    separate entry measuring each model; do not touch the current build while packs are downloading.</li>
+</ul>
+<h3 id="what-failed-class-operator">What failed  (class: operator)</h3>
+<ul>
+<li><strong>The server did not exit on <code>SIGINT</code></strong>, and <code>kill -9</code> on the PID of <code>.venv/bin/python -m serve.server</code>
+  was required.</li>
+<li><strong>How to recognize it:</strong> 8 s after <code>kill -INT</code> the process is alive and still listening on
+    <code>0.0.0.0:8080</code>.</li>
+<li><strong>What to do instead:</strong> in stop scripts send <code>SIGTERM</code> first, then check <code>ss -ltnp | grep :8080</code>,
+    then <code>SIGKILL</code> if needed; do not treat <code>kill -INT</code> as a stop.</li>
+</ul>
+<h3 id="numbers-engine-timings-basalt-bench-build-6f0a1e6bca-power-limit-300-w">Numbers (engine timings, <code>basalt-bench</code>, build <code>6f0a1e6bca</code>, power limit 300 W)</h3>
+<table>
+<thead>
+<tr>
+<th>test</th>
+<th style="text-align: right;">A1 new</th>
+<th style="text-align: right;">B1 old</th>
+<th style="text-align: right;">B2 old</th>
+<th style="text-align: right;">A2 new</th>
+<th style="text-align: right;">mean new</th>
+<th style="text-align: right;">mean old</th>
+<th style="text-align: right;">Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp16384</td>
+<td style="text-align: right;">1434</td>
+<td style="text-align: right;">1434</td>
+<td style="text-align: right;">1439</td>
+<td style="text-align: right;">1441</td>
+<td style="text-align: right;">1437.5</td>
+<td style="text-align: right;">1436.5</td>
+<td style="text-align: right;">+0.1%</td>
+</tr>
+<tr>
+<td>pp32768</td>
+<td style="text-align: right;">1465</td>
+<td style="text-align: right;">1472</td>
+<td style="text-align: right;">1468</td>
+<td style="text-align: right;">1466</td>
+<td style="text-align: right;">1465.5</td>
+<td style="text-align: right;">1470.0</td>
+<td style="text-align: right;">−0.3%</td>
+</tr>
+<tr>
+<td>pp65536</td>
+<td style="text-align: right;">1458</td>
+<td style="text-align: right;">1459</td>
+<td style="text-align: right;">1457</td>
+<td style="text-align: right;">1455</td>
+<td style="text-align: right;">1456.5</td>
+<td style="text-align: right;">1458.0</td>
+<td style="text-align: right;">−0.1%</td>
+</tr>
+<tr>
+<td>pp131072</td>
+<td style="text-align: right;">1329</td>
+<td style="text-align: right;">1332</td>
+<td style="text-align: right;">1332</td>
+<td style="text-align: right;">1331</td>
+<td style="text-align: right;">1330.0</td>
+<td style="text-align: right;">1332.0</td>
+<td style="text-align: right;">−0.2%</td>
+</tr>
+<tr>
+<td>tg conv</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">68.4</td>
+<td style="text-align: right;">67.1</td>
+<td style="text-align: right;">+1.9%</td>
+</tr>
+<tr>
+<td>tg struct</td>
+<td style="text-align: right;">146.8</td>
+<td style="text-align: right;">145.4</td>
+<td style="text-align: right;">145.4</td>
+<td style="text-align: right;">146.7</td>
+<td style="text-align: right;">146.8</td>
+<td style="text-align: right;">145.4</td>
+<td style="text-align: right;">+1.0%</td>
+</tr>
+<tr>
+<td>tg prose</td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">72.1</td>
+<td style="text-align: right;">72.2</td>
+<td style="text-align: right;">72.5</td>
+<td style="text-align: right;">−0.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Draft acceptance / length: new conv 68.2% / 2.20, struct 98.0% / 6.92, prose 63.7% / 1.78;
+old conv 67.5% / 2.00, struct 97.7% / 6.92, prose 65.3% / 1.83.</p>
+<h3 id="conclusion">Conclusion</h3>
+<p>The upgrade to <code>v0.6.0-v100.1</code> on Flash-Next is <strong>safe</strong>: a working service, a correct answer, the same
+prefill/decode speed. The only measured difference is +1.3…1.4 tok/s on decode (conv/struct) and
+<strong>+13 s</strong> of load time (engine ready 197 s vs 184 s); everything is below the observability threshold
+of RULES #5. There is no decisive gain from the upgrade, but no regression either. Next work is a
+rebuild with <code>inkling2</code>/<code>hy4flash</code> and measurement on the new models; do not move this entry into the
+anchor.</p>
+<p>Links: <code>results/2026-11-28-v100-sxm2-basalt-v06-vs-v04/</code> (bench-A1/A2/B1/B2.md, full-compare.log,
+smoke-v06.log, results.json), <code>configs/serve-262k-v06.json</code>, commit <code>6f0a1e6b</code>.</p>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>

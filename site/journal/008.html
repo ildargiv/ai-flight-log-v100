@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed</title>
+<meta name="description" content="No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed Method: server stopped card idle, harness configs/gemm/gemmv…">
+<meta name="keywords" content="Tesla V100 32GB, Tesla V100 SXM2 32GB, NVIDIA V100 32GB, V100 PCIe 32GB, Volta sm_70, CUDA sm_70, LLM inference, Qwen3.8-Flash-Next, Qwen3.8-Flash-Next IQ3_XXS, Qwen3.8-Flash-Next IQ3_S, qwen4exp, GGUF, GSQ-RCO, IQ3_XXS, IQ3_S, Mixture-of-Experts, MoE, 512 experts, expert cache, Strata engine, Strata 0.1.60, Lapilli, Lapilli/Basalt v0.6.0-v100.1, Basalt, Inkling-2-Mini, Inkling-2-Mini NVFP4 DQ8, DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash IQ2_XXS, llama.cpp sm_70, llama-dspine, DFlash2, DSpine, speculative decoding, V100 32GB benchmark, KV cache int8, kv-resident, STRATA_PF_WMMA, sm_70 switches, 262144 context, 512k prefill, needle-in-a-haystack, long context, standard-v1, n=4, engine class, client class, append-only flight log, GPU benchmark, V100 driver 580.178.04, R580, CUDA 12.9, HBM2, GEMM 90.75 TF/s, BF16 emulation, V100 unlock">
+<meta name="author" content="Ildar Gaisin">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#0b3d91">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="build_site.py">
+<link rel="canonical" href="https://ildargiv.github.io/ai-flight-log-v100/journal/008.html">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" type="application/feed+json" title="Flight-log JSONL feed" href="../data/feed.jsonl">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Flight Log V100 32GB">
+<meta property="og:title" content="No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed">
+<meta property="og:description" content="No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed Method: server stopped card idle, harness configs/gemm/gemmv…">
+<meta property="og:url" content="https://ildargiv.github.io/ai-flight-log-v100/journal/008.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed">
+<meta name="twitter:description" content="No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed Method: server stopped card idle, harness configs/gemm/gemmv…">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed", "name": "No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed", "datePublished": "2026-11-05", "dateModified": "2026-11-05", "inLanguage": "en", "author": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "publisher": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#org"}, "isPartOf": {"@id": "https://ildargiv.github.io/ai-flight-log-v100/#dataset"}, "license": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE", "url": "https://ildargiv.github.io/ai-flight-log-v100/journal/008.html", "isBasedOn": "https://github.com/ildargiv/ai-flight-log-v100/blob/main/journal/entries/008.md", "keywords": ["Tesla V100 32GB", "Tesla V100 SXM2 32GB", "NVIDIA V100 32GB", "V100 PCIe 32GB", "Volta sm_70", "CUDA sm_70", "LLM inference", "Qwen3.8-Flash-Next", "Qwen3.8-Flash-Next IQ3_XXS", "Qwen3.8-Flash-Next IQ3_S", "qwen4exp", "GGUF", "GSQ-RCO", "IQ3_XXS", "IQ3_S", "Mixture-of-Experts", "MoE", "512 experts", "expert cache", "Strata engine", "Strata 0.1.60", "Lapilli", "Lapilli/Basalt v0.6.0-v100.1", "Basalt", "Inkling-2-Mini", "Inkling-2-Mini NVFP4 DQ8", "DeepSeek-V4.1-Flash", "DeepSeek-V4.1-Flash IQ2_XXS", "llama.cpp sm_70", "llama-dspine", "DFlash2", "DSpine", "speculative decoding", "V100 32GB benchmark", "KV cache int8", "kv-resident", "STRATA_PF_WMMA", "sm_70 switches", "262144 context", "512k prefill", "needle-in-a-haystack", "long context", "standard-v1", "n=4", "engine class", "client class", "append-only flight log", "GPU benchmark", "V100 driver 580.178.04", "R580", "CUDA 12.9", "HBM2", "GEMM 90.75 TF/s", "BF16 emulation", "V100 unlock"], "articleSection": "Flight log"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ildargiv.github.io/ai-flight-log-v100/"}, {"@type": "ListItem", "position": 2, "name": "Journal", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/index.html"}, {"@type": "ListItem", "position": 3, "name": "No. 008", "item": "https://ildargiv.github.io/ai-flight-log-v100/journal/008.html"}]}</script>
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">AI Flight Log V100 32GB</a>
+  <nav aria-label="Primary">
+    <a href="../index.html" >Home</a>
+    <a href="../journal/index.html" aria-current="page">Journal</a>
+    <a href="../rules.html" >Rules</a>
+    <a href="../glossary.html" >Glossary</a>
+    <a href="../faq.html" >FAQ</a>
+    <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub</a>
+    <a href="../data/feed.jsonl">JSONL feed</a>
+  </nav>
+</header>
+<main id="main">
+<h2 id="no-008-2026-11-05-engine-0157-cuda12-gemm-proof-volta-is-full-rate-no-unlock-needed">No. 008 · 2026-11-05 · engine 0.1.57-cuda12 · GEMM proof: Volta is full rate, no unlock needed</h2>
+<p><strong>Method:</strong> server stopped (card idle), harness <code>configs/gemm/gemm_v100.cu</code> (cuBLAS, 4096³, 15 s per
+run after warm-up, 3 repeats), clocks/power/temp — a dmon sample every 500 ms
+(<code>results/gemm/power-run1..3.csv</code>), builds/raw — <code>results/gemm/</code>. CUDA 12.9 toolkit + gcc 11,
+<code>nvcc -arch=sm_70</code>. TF/s formula: iters × 2N³ / t, exactly as in the measurement protocol.</p>
+<h3 id="numbers-three-repeats-tfs">Numbers (three repeats, TF/s)</h3>
+<table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>run1</th>
+<th>run2</th>
+<th>run3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. FP16 in, FP32 accumulate (what Strata computes)</td>
+<td><strong>134.56</strong></td>
+<td><strong>134.51</strong></td>
+<td><strong>134.71</strong></td>
+</tr>
+<tr>
+<td>B. FP16 accumulate (also arm C — same call, see "What failed")</td>
+<td>133.44</td>
+<td>133.47</td>
+<td>133.47</td>
+</tr>
+<tr>
+<td>D. FP32 pedantic (control)</td>
+<td>11.40</td>
+<td>11.40</td>
+<td>11.36</td>
+</tr>
+<tr>
+<td>E. BF16 in, FP32 accumulate</td>
+<td>113.72</td>
+<td>113.72</td>
+<td>113.72</td>
+</tr>
+</tbody>
+</table>
+<p>Silicon: SM median 1380 MHz, memory 1750, power median <strong>293 W of the 300 limit</strong>, 69 °C,
+HW Slowdown = power brake (normal at the limit).</p>
+<h3 id="conclusions">Conclusions</h3>
+<ol>
+<li><strong>Unlock is unnecessary and impossible — proven by number</strong>: fp16→fp32 full tensor rate out of the
+   box (against our own unlocked 3060: 134.5 vs 48.7 = <strong>×2.76</strong>).</li>
+<li><strong>The runbook's formal gap is closed</strong>: <code>COMPUTE_16F</code> is <strong>accepted</strong> on Volta (on Ampere GeForce
+   cuBLAS 12 returned rc 15) — the mode is legal, and it is even slightly faster than fp32
+   accumulation (133.5).</li>
+<li><strong>Unexpectedly, BF16 was accepted</strong> (113.7 TF/s, three bit-identical repeats): sm_70 has no native
+   BF16 tensor cores — this is cuBLAS's emulation path (~85% of the fp16 rate). For the journal this
+   means: "no BF16" in the spec is about the hardware; engines on top of cuBLAS can get it at a higher
+   cost. Strata on Volta still goes through its FP16 conversion (<code>STRATA_BF16_TC</code>), so the anchor is
+   unaffected.</li>
+</ol>
+<h3 id="what-failed-harness">What failed (harness)</h3>
+<ul>
+<li>In the source, arms <strong>B and C were meant to be different but came out identical</strong> (both
+  <code>cublasGemmEx COMPUTE_16F</code>): "explicit COMPUTE_16F" is the same call as "historical". The difference
+  I intended to show did not exist; the fact that the mode is accepted does not change (it is
+  accepted), but I do not list row "C." in the run table, so as not to pass a duplicate off as
+  independent confirmation. Also: 134.5 TF/s — 107.6% of the 125 nameplate — is not a refutation of
+  the nameplate but an observation (specs are computed on boost hours with margin; dmon median 1380).
+  Re-measuring more honestly is a task for an A/B with fixed clocks; we do not do it: the journal
+  anchor is Strata decode/prefill, not theory.</li>
+</ul>
+</main>
+<footer class="site-footer">
+  <p><strong>AI Flight Log V100 32GB</strong> · Append-only, measurement-first LLM-inference flight log: Qwen3.8-Flash-Next IQ3_XXS (71 GB MoE) on a 32 GB NVIDIA Tesla V100 (Volta sm_70), Strata engine, plus a second engine line (Lapilli/Basalt) and DeepSeek-V4.1-Flash IQ2_XXS on 32 GB cards.</p>
+  <p>Author: <a href="https://github.com/ildargiv">Ildar Gaisin</a> ·
+     Source: <a href="https://github.com/ildargiv/ai-flight-log-v100">GitHub repo</a> ·
+     License: <a href="https://github.com/ildargiv/ai-flight-log-v100/blob/main/LICENSE">MIT</a> ·
+     Raw data: <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/results">results</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/logs">logs</a> · <a href="https://github.com/ildargiv/ai-flight-log-v100/tree/main/configs">configs</a> ·
+     <a href="../data/feed.jsonl">feed.jsonl</a></p>
+  <p>English-only · measured numbers preserved · append-only · <strong>last updated 2026-12-02</strong> · last journal entry 2026-12-02 (No. 012); last correction 2026-11-29 (No. 010) ·
+     <a href="../seo.html">SEO/GEO</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">sitemap</a></p>
+</footer>
+</body>
+</html>
